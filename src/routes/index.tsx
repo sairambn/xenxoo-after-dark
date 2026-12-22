@@ -4,8 +4,9 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  CalendarDays,
   Code2,
-  Cpu,
+  MapPin,
   Menu,
   Mic2,
   Pause,
@@ -32,7 +33,8 @@ const technicalEvents: EventItem[] = [
     id: "paper",
     type: "Technical",
     title: "Paper Presentation",
-    description: "Present research, ideas and technical papers. Clarity, depth and delivery decide the winner.",
+    description:
+      "Present research, ideas and technical papers. Clarity, depth and delivery decide the winner.",
     leads: ["Shunjay Kaasi", "Gopika V", "Sayuri", "Taufeeq"],
   },
   {
@@ -46,14 +48,16 @@ const technicalEvents: EventItem[] = [
     id: "website",
     type: "Technical",
     title: "Website Duplication",
-    description: "Recreate a given website with pixel-level accuracy and clean code under time pressure.",
+    description:
+      "Recreate a given website with pixel-level accuracy and clean code under time pressure.",
     leads: ["Juanita", "Balachandan", "Kevin"],
   },
   {
     id: "prompt",
     type: "Technical",
     title: "Prompt Engineering",
-    description: "Craft the most effective prompts. Precision and creative control of AI models are key.",
+    description:
+      "Craft the most effective prompts. Precision and creative control of AI models are key.",
     leads: ["Dhinesh", "Rohit Asva", "Dharshini"],
   },
   {
@@ -77,7 +81,8 @@ const nonTechnicalEvents: EventItem[] = [
     id: "talent",
     type: "Non-Technical",
     title: "Talent Show",
-    description: "Sing, dance, act or perform. Stage is yours — originality and stage presence win.",
+    description:
+      "Sing, dance, act or perform. Stage is yours — originality and stage presence win.",
     leads: ["Savitha", "Malvina", "Priya", "Elakiyaa", "Jeffry"],
   },
   {
@@ -120,7 +125,6 @@ const nonTechnicalEvents: EventItem[] = [
 const teams = [
   {
     name: "Designing Team",
-    icon: "design",
     members: [
       "Jeevesh (Website)",
       "Juanita",
@@ -138,12 +142,10 @@ const teams = [
   },
   {
     name: "Registration Team",
-    icon: "reg",
     members: ["Saneesha", "Merlin", "Karthikeyan C", "Sujitha"],
   },
   {
     name: "Decoration Team",
-    icon: "deco",
     members: [
       "Ashmita",
       "Deepika",
@@ -163,39 +165,43 @@ const teams = [
   },
   {
     name: "Sponsor Team",
-    icon: "sponsor",
     members: ["Ruthra", "Malvina", "Ashwin", "Barath", "Hrishikesh", "Muthu"],
   },
   {
     name: "Editing & IG Posting",
-    icon: "media",
     members: ["Jijin", "Juanita", "Rithika", "Ashwin", "Balaji", "Goutham", "Yukesh"],
   },
   {
     name: "Photography",
-    icon: "photo",
     members: ["Jones", "Ashwin", "Goutham", "Balaji"],
   },
   {
     name: "Emcee",
-    icon: "emcee",
     members: ["Janashri", "Harini", "Tanushri", "Sivabharathi"],
   },
+];
+
+const schedule = [
+  { time: "09:00 AM", title: "Registration & Inauguration", note: "Main stage" },
+  { time: "10:30 AM", title: "Technical Events begin", note: "Paper · AI · Web · Prompt · Debug" },
+  { time: "01:00 PM", title: "Lunch break", note: "Campus food courts" },
+  { time: "02:00 PM", title: "Non-Technical Events", note: "Quiz · Talent · Buzzer · Chess & more" },
+  { time: "05:30 PM", title: "Finals & Valedictory", note: "Prize distribution" },
 ];
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Xenxoo After Dark — College Technical & Cultural Fest" },
+      { title: "Xenxoo After Dark — Technical & Cultural Fest" },
       {
         name: "description",
         content:
-          "Xenxoo After Dark is a full-scale college fest with technical events, cultural battles, and the best student crews. Paper presentation, AI chatbot, talent show, movie quiz and more.",
+          "Xenxoo After Dark is a full-scale college technical and cultural fest. Paper presentation, AI chatbot, talent show, movie quiz and more — with dedicated student crews.",
       },
       { property: "og:title", content: "Xenxoo After Dark" },
       {
         property: "og:description",
-        content: "Technical + Non-Technical events. Real crews. After-dark energy.",
+        content: "Technical + Non-Technical events. Real crews. After-dark campus energy.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -242,7 +248,7 @@ function Index() {
         Skip to content
       </a>
 
-      {/* ───────── HERO ───────── */}
+      {/* HERO */}
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="hero__media" aria-hidden="true">
           <video
@@ -290,11 +296,11 @@ function Index() {
             <a href="#events" onClick={closeMenu}>
               Events
             </a>
+            <a href="#schedule" onClick={closeMenu}>
+              Schedule
+            </a>
             <a href="#teams" onClick={closeMenu}>
               Crew
-            </a>
-            <a href="#about" onClick={closeMenu}>
-              After Dark
             </a>
             <a href="#register" onClick={closeMenu}>
               Register
@@ -319,15 +325,15 @@ function Index() {
             <span>AFTER DARK</span>
           </h1>
           <p className="hero__intro">
-            The night the campus comes alive. Technical battles, cultural stages, and the crews that
-            make it happen.
+            The night the campus comes alive. Technical battles, cultural stages, and the student
+            crews that make it happen.
           </p>
           <div className="hero__actions">
             <a className="button-primary" href="#events">
               View All Events <ArrowRight size={17} aria-hidden="true" />
             </a>
-            <a className="button-text" href="#teams">
-              Meet the Crew <Users size={17} aria-hidden="true" />
+            <a className="button-text" href="#schedule">
+              See Schedule <CalendarDays size={17} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -343,8 +349,8 @@ function Index() {
               Create. Conquer.
             </span>
           </div>
-          <a className="scroll-cue" href="#events">
-            <span>Scroll to events</span>
+          <a className="scroll-cue" href="#stats">
+            <span>Scroll to discover</span>
             <ArrowDown size={16} aria-hidden="true" />
           </a>
           <button
@@ -360,24 +366,24 @@ function Index() {
         </div>
       </section>
 
-      {/* ───────── SIGNAL STRIP ───────── */}
-      <div className="signal-strip" aria-label="Xenxoo After Dark highlights">
-        <span>Technical Events</span>
+      {/* STATS – campus-fest credibility */}
+      <div className="signal-strip" id="stats" aria-label="Fest highlights">
+        <span>12 Events</span>
         <span className="signal-strip__spark" aria-hidden="true">
           ✳
         </span>
-        <span>Non-Technical Battles</span>
+        <span>7 Crews</span>
         <span className="signal-strip__spark" aria-hidden="true">
           ✳
         </span>
-        <span>Live Stages</span>
+        <span>Technical + Cultural</span>
         <span className="signal-strip__spark" aria-hidden="true">
           ✳
         </span>
-        <span>Student Crews</span>
+        <span>One Night</span>
       </div>
 
-      {/* ───────── EVENTS ───────── */}
+      {/* EVENTS */}
       <section className="events-section" id="events" aria-labelledby="events-title">
         <div className="section-shell">
           <div className="section-heading">
@@ -390,7 +396,7 @@ function Index() {
               </h2>
             </div>
             <p className="section-heading__aside">
-              Five hardcore technical events and seven cultural / fun events. Pick your battlefield.
+              Five technical events and seven non-technical events. Choose your arena and compete.
             </p>
           </div>
 
@@ -420,7 +426,15 @@ function Index() {
             {currentEvents.map((event, index) => (
               <article className="experience-card" key={event.id}>
                 <div
-                  className={`experience-card__art experience-card__art--${index % 4 === 0 ? "horizon" : index % 4 === 1 ? "signal" : index % 4 === 2 ? "culture" : "orbit"}`}
+                  className={`experience-card__art experience-card__art--${
+                    index % 4 === 0
+                      ? "horizon"
+                      : index % 4 === 1
+                        ? "signal"
+                        : index % 4 === 2
+                          ? "culture"
+                          : "orbit"
+                  }`}
                   aria-hidden="true"
                 >
                   <span className="experience-card__art-label">
@@ -441,7 +455,10 @@ function Index() {
                   <h3>{event.title}</h3>
                   <p>{event.description}</p>
                   <div className="experience-card__foot">
-                    <span>{event.leads.slice(0, 3).join(" · ")}{event.leads.length > 3 ? " +" : ""}</span>
+                    <span>
+                      {event.leads.slice(0, 3).join(" · ")}
+                      {event.leads.length > 3 ? " +" : ""}
+                    </span>
                     <Trophy size={16} aria-hidden="true" />
                   </div>
                 </div>
@@ -451,11 +468,11 @@ function Index() {
         </div>
       </section>
 
-      {/* ───────── ABOUT ───────── */}
+      {/* ABOUT */}
       <section className="about-section" id="about" aria-labelledby="about-title">
         <div className="section-shell about-layout">
           <div className="about-copy">
-            <p className="eyebrow">The Night Mode</p>
+            <p className="eyebrow">Campus Night Mode</p>
             <h2 id="about-title">
               After Dark.
               <br />
@@ -464,43 +481,87 @@ function Index() {
           </div>
           <div className="about-detail">
             <p className="about-detail__lead">
-              Xenxoo After Dark is the college fest that runs on code, creativity and pure campus
-              energy. Technical events for the builders. Cultural stages for the performers.
+              Xenxoo After Dark is a student-run technical and cultural fest built for builders,
+              performers and competitors.
             </p>
             <p>
-              From AI chatbots and prompt engineering to talent shows, movie quizzes and chess —
-              this is where the night belongs to the students.
+              From AI chatbots and prompt engineering to talent shows, movie quizzes and chess — one
+              night, twelve events, and the crews that make the campus feel alive.
+            </p>
+            <p style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginTop: "1rem" }}>
+              <MapPin size={16} aria-hidden="true" />
+              <span>College campus · Open to all departments</span>
             </p>
           </div>
         </div>
       </section>
 
-      {/* ───────── TEAMS / CREW ───────── */}
-      <section className="how-section" id="teams" aria-labelledby="teams-title">
+      {/* SCHEDULE */}
+      <section className="how-section" id="schedule" aria-labelledby="schedule-title">
         <div className="section-shell">
           <div className="how-heading">
             <div>
-              <p className="eyebrow">The People Behind It</p>
-              <h2 id="teams-title">Meet the Crew</h2>
+              <p className="eyebrow">Day Plan</p>
+              <h2 id="schedule-title">Schedule</h2>
             </div>
-            <p>Design, registration, decoration, sponsors, media, photography and emcees — every team locked in.</p>
+            <p>Tentative flow for the day. Final timings will be shared with registered teams.</p>
           </div>
 
-          <div className="principle-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
-            {teams.map((team) => (
-              <article className="principle-card" key={team.name}>
-                <span className="principle-card__number">{team.name.toUpperCase()}</span>
-                <h3 style={{ fontSize: "1.15rem", marginBottom: "0.75rem" }}>{team.name}</h3>
-                <p style={{ fontSize: "0.9rem", lineHeight: 1.55 }}>
-                  {team.members.join(" · ")}
-                </p>
+          <div className="principle-grid" style={{ gridTemplateColumns: "1fr" }}>
+            {schedule.map((slot) => (
+              <article
+                className="principle-card"
+                key={slot.time}
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "110px 1fr",
+                  gap: "1rem",
+                  alignItems: "center",
+                }}
+              >
+                <span className="principle-card__number" style={{ marginBottom: 0 }}>
+                  {slot.time}
+                </span>
+                <div>
+                  <h3 style={{ margin: "0 0 0.25rem", fontSize: "1.1rem" }}>{slot.title}</h3>
+                  <p style={{ margin: 0, fontSize: "0.9rem" }}>{slot.note}</p>
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ───────── REGISTER CTA ───────── */}
+      {/* CREW */}
+      <section className="how-section" id="teams" aria-labelledby="teams-title" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+        <div className="section-shell">
+          <div className="how-heading">
+            <div>
+              <p className="eyebrow">The People Behind It</p>
+              <h2 id="teams-title">Meet the Crew</h2>
+            </div>
+            <p>
+              Designing, registration, decoration, sponsors, media, photography and emcees — every
+              team locked in.
+            </p>
+          </div>
+
+          <div
+            className="principle-grid"
+            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}
+          >
+            {teams.map((team) => (
+              <article className="principle-card" key={team.name}>
+                <span className="principle-card__number">{team.name.toUpperCase()}</span>
+                <h3 style={{ fontSize: "1.15rem", marginBottom: "0.75rem" }}>{team.name}</h3>
+                <p style={{ fontSize: "0.9rem", lineHeight: 1.55 }}>{team.members.join(" · ")}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* REGISTER */}
       <section className="closing-section" id="register" aria-labelledby="register-title">
         <div className="closing-section__glow" aria-hidden="true" />
         <div className="closing-section__content">
@@ -510,18 +571,23 @@ function Index() {
             <br />
             <span>After Dark?</span>
           </h2>
-          <p style={{ maxWidth: "420px", margin: "0 auto 1.75rem", opacity: 0.85 }}>
-            Choose your event, bring your team, and step into the night. Registration details will be
-            updated here and on Instagram.
+          <p style={{ maxWidth: "440px", margin: "0 auto 1.75rem", opacity: 0.85 }}>
+            Pick your event, form your team, and register. Final forms and rules will be shared on
+            Instagram and through the registration desk.
           </p>
-          <a className="button-primary" href="#events">
-            Browse Events <ArrowRight size={17} aria-hidden="true" />
-          </a>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
+            <a className="button-primary" href="#events">
+              Browse Events <ArrowRight size={17} aria-hidden="true" />
+            </a>
+            <a className="button-text" href="#teams">
+              Meet the Crew <Users size={17} aria-hidden="true" />
+            </a>
+          </div>
           <p className="closing-section__note">Xenxoo After Dark · Technical + Cultural Fest</p>
         </div>
       </section>
 
-      {/* ───────── FOOTER ───────── */}
+      {/* FOOTER */}
       <footer className="site-footer">
         <a className="wordmark wordmark--footer" href="#top" aria-label="Xenxoo After Dark, back to top">
           <span className="wordmark__symbol" aria-hidden="true">
@@ -535,6 +601,7 @@ function Index() {
         <p>After Dark. Full volume. Campus energy.</p>
         <div className="site-footer__links">
           <a href="#events">Events</a>
+          <a href="#schedule">Schedule</a>
           <a href="#teams">Crew</a>
           <a href="#top">
             Back to top <ArrowUpRight size={14} aria-hidden="true" />
