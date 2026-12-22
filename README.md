@@ -1,24 +1,42 @@
 # Xenxoo After Dark
 
-build an  website for xenxoo make it perfect and best proper level ever posbile make it porper good burgundy red purple and glittering blue amke it so goood and in gta level theme amke it proepr
+**Full-fledged college technical & cultural fest website.**
 
-This project was built with [Lovable](https://lovable.dev).
+Night-city energy. Burgundy / purple / electric blue. Real events. Real crews.
 
-## Build with Lovable
+## What’s live
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/07072f98-a181-4e4a-ada3-e4ad874dcf9e).
+- **Hero** with cinematic video loop + after-dark atmosphere
+- **Technical Events**  
+  Paper Presentation · AI Chatbot · Website Duplication · Prompt Engineering · Error Debugging & Solve the Code
+- **Non-Technical Events**  
+  Movie Quiz · Talent Show · Buzzer to Buzzer · Guess the Top 10 · Cartoon · Chess · Mehandi
+- **Crew sections**  
+  Designing · Registration · Decoration · Sponsor · Editing & IG · Photography · Emcee  
+  (all names from the official team lists)
+- Clean navigation, filterable events, mobile menu, motion controls
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Built with
 
-## Development
+- TanStack Start + React 19
+- Tailwind + custom dark theme
+- Lucide icons
+- Video assets: `xenxoo-loop.mp4` + city poster
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Local development
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+```bash
+git clone https://github.com/sairambn/xenxoo-after-dark.git
+cd xenxoo-after-dark
+npm install
 npm run dev
 ```
+
+## Lovable
+
+Continue editing in the [Lovable project](https://lovable.dev/projects/07072f98-a181-4e4a-ada3-e4ad874dcf9e).
+Changes made here sync back.
+
+---
+
+© Xenxoo After Dark
