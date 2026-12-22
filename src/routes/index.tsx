@@ -2,88 +2,200 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowDown,
-  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
+  Code2,
+  Cpu,
   Menu,
+  Mic2,
   Pause,
   Play,
   Sparkles,
+  Trophy,
+  Users,
   X,
+  Zap,
 } from "lucide-react";
 
-type ExperienceCategory = "Talks" | "Workshops" | "Culture";
+type EventType = "Technical" | "Non-Technical";
 
-type Experience = {
-  number: string;
-  category: ExperienceCategory;
-  format: string;
+type EventItem = {
+  id: string;
+  type: EventType;
   title: string;
   description: string;
-  art: string;
-  artTitle: string;
+  leads: string[];
 };
 
-const eventCategories = ["All experiences", "Talks", "Workshops", "Culture"] as const;
-type EventFilter = (typeof eventCategories)[number];
+const technicalEvents: EventItem[] = [
+  {
+    id: "paper",
+    type: "Technical",
+    title: "Paper Presentation",
+    description: "Present research, ideas and technical papers. Clarity, depth and delivery decide the winner.",
+    leads: ["Shunjay Kaasi", "Gopika V", "Sayuri", "Taufeeq"],
+  },
+  {
+    id: "chatbot",
+    type: "Technical",
+    title: "AI Chatbot",
+    description: "Build and demonstrate intelligent chatbots. Creativity + working prototype wins.",
+    leads: ["Vinodhini", "Agilan", "Kamalesh", "Yukesh"],
+  },
+  {
+    id: "website",
+    type: "Technical",
+    title: "Website Duplication",
+    description: "Recreate a given website with pixel-level accuracy and clean code under time pressure.",
+    leads: ["Juanita", "Balachandan", "Kevin"],
+  },
+  {
+    id: "prompt",
+    type: "Technical",
+    title: "Prompt Engineering",
+    description: "Craft the most effective prompts. Precision and creative control of AI models are key.",
+    leads: ["Dhinesh", "Rohit Asva", "Dharshini"],
+  },
+  {
+    id: "debug",
+    type: "Technical",
+    title: "Error Debugging & Solve the Code",
+    description: "Find the bugs, fix the logic and make the code run. Speed + correctness matter.",
+    leads: ["Jeevesh", "Harini", "Sharath"],
+  },
+];
 
-const experiences: Experience[] = [
+const nonTechnicalEvents: EventItem[] = [
   {
-    number: "01",
-    category: "Talks",
-    format: "Big questions, open minds",
-    title: "The next big thing is us.",
-    description:
-      "A fresh conversation about the ideas, choices, and people shaping what comes next.",
-    art: "horizon",
-    artTitle: "A brighter horizon",
+    id: "movie",
+    type: "Non-Technical",
+    title: "Movie Quiz",
+    description: "Test your film knowledge across languages and eras. Fastest correct answers win.",
+    leads: ["Manisha", "Janani", "Sanjay", "Yuvesri"],
   },
   {
-    number: "02",
-    category: "Workshops",
-    format: "Make something real",
-    title: "Start with a spark.",
-    description:
-      "Trade the perfect plan for a first step. Explore hands-on ways to turn curiosity into action.",
-    art: "signal",
-    artTitle: "Ideas in motion",
+    id: "talent",
+    type: "Non-Technical",
+    title: "Talent Show",
+    description: "Sing, dance, act or perform. Stage is yours — originality and stage presence win.",
+    leads: ["Savitha", "Malvina", "Priya", "Elakiyaa", "Jeffry"],
   },
   {
-    number: "03",
-    category: "Culture",
-    format: "Stories, sound, perspective",
-    title: "Culture, unfiltered.",
-    description:
-      "Find new points of view through the music, stories, and creative energy that connect us.",
-    art: "culture",
-    artTitle: "A different frequency",
+    id: "buzzer",
+    type: "Non-Technical",
+    title: "Buzzer to Buzzer",
+    description: "Rapid-fire buzzer round. Knowledge, speed and nerves under pressure.",
+    leads: ["Rakshana", "Shiva Dharshini", "Bacha"],
   },
   {
-    number: "04",
-    category: "Talks",
-    format: "People worth meeting",
-    title: "Meet outside your major.",
-    description:
-      "The best ideas travel. Meet people who see the world from a completely different angle.",
-    art: "orbit",
-    artTitle: "Room for everyone",
+    id: "top10",
+    type: "Non-Technical",
+    title: "Guess the Top 10 Challenge",
+    description: "Predict the rankings. Strategy and general awareness decide the top.",
+    leads: ["Barath", "Saran", "Shiva Shankar"],
+  },
+  {
+    id: "cartoon",
+    type: "Non-Technical",
+    title: "Cartoon",
+    description: "Create and present cartoon concepts or strips. Imagination takes the stage.",
+    leads: ["Ashwin", "Ruthra", "S. Vasun"],
+  },
+  {
+    id: "chess",
+    type: "Non-Technical",
+    title: "Chess",
+    description: "Classic board battle. Strategy, patience and endgame precision.",
+    leads: ["Asr Sharan", "Karthikeyan V", "Deepika", "Hrishikesh"],
+  },
+  {
+    id: "mehandi",
+    type: "Non-Technical",
+    title: "Mehandi",
+    description: "Intricate designs and creative patterns. Artistry under time limit.",
+    leads: ["Rithika", "Divya"],
+  },
+];
+
+const teams = [
+  {
+    name: "Designing Team",
+    icon: "design",
+    members: [
+      "Jeevesh (Website)",
+      "Juanita",
+      "Rakshana",
+      "Vinodhini",
+      "Saran",
+      "Shaurin",
+      "Giridharan",
+      "Kamalesh (Website)",
+      "Vivek",
+      "Sharath",
+      "Taufeeq",
+      "Logith",
+    ],
+  },
+  {
+    name: "Registration Team",
+    icon: "reg",
+    members: ["Saneesha", "Merlin", "Karthikeyan C", "Sujitha"],
+  },
+  {
+    name: "Decoration Team",
+    icon: "deco",
+    members: [
+      "Ashmita",
+      "Deepika",
+      "Mohana Priya",
+      "Merlin",
+      "Manesha",
+      "Shiva Dharshini",
+      "Shunjay",
+      "Bala",
+      "Saran",
+      "Siva Bharathi",
+      "Muthu Bharathi",
+      "Nissi Varshitha",
+      "Tanusri",
+      "Elakiya",
+    ],
+  },
+  {
+    name: "Sponsor Team",
+    icon: "sponsor",
+    members: ["Ruthra", "Malvina", "Ashwin", "Barath", "Hrishikesh", "Muthu"],
+  },
+  {
+    name: "Editing & IG Posting",
+    icon: "media",
+    members: ["Jijin", "Juanita", "Rithika", "Ashwin", "Balaji", "Goutham", "Yukesh"],
+  },
+  {
+    name: "Photography",
+    icon: "photo",
+    members: ["Jones", "Ashwin", "Goutham", "Balaji"],
+  },
+  {
+    name: "Emcee",
+    icon: "emcee",
+    members: ["Janashri", "Harini", "Tanushri", "Sivabharathi"],
   },
 ];
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Xenxoo — A Student Symposium for What’s Next" },
+      { title: "Xenxoo After Dark — College Technical & Cultural Fest" },
       {
         name: "description",
         content:
-          "Xenxoo brings college students together for bold talks, hands-on workshops, and culture-shaping experiences.",
+          "Xenxoo After Dark is a full-scale college fest with technical events, cultural battles, and the best student crews. Paper presentation, AI chatbot, talent show, movie quiz and more.",
       },
-      { property: "og:title", content: "Xenxoo — A Student Symposium for What’s Next" },
+      { property: "og:title", content: "Xenxoo After Dark" },
       {
         property: "og:description",
-        content:
-          "Bold talks, hands-on workshops, and culture-shaping experiences for curious college students.",
+        content: "Technical + Non-Technical events. Real crews. After-dark energy.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -93,9 +205,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [activeFilter, setActiveFilter] = useState<EventFilter>("All experiences");
   const [menuOpen, setMenuOpen] = useState(false);
   const [motionPlaying, setMotionPlaying] = useState(false);
+  const [activeTab, setActiveTab] = useState<"Technical" | "Non-Technical">("Technical");
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -121,12 +233,8 @@ function Index() {
     }
   }, [motionPlaying]);
 
-  const visibleExperiences =
-    activeFilter === "All experiences"
-      ? experiences
-      : experiences.filter((experience) => experience.category === activeFilter);
-
   const closeMenu = () => setMenuOpen(false);
+  const currentEvents = activeTab === "Technical" ? technicalEvents : nonTechnicalEvents;
 
   return (
     <main className="xenxoo-page">
@@ -134,6 +242,7 @@ function Index() {
         Skip to content
       </a>
 
+      {/* ───────── HERO ───────── */}
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="hero__media" aria-hidden="true">
           <video
@@ -152,7 +261,7 @@ function Index() {
         </div>
 
         <header className="site-header">
-          <a className="wordmark" href="#top" aria-label="Xenxoo home" onClick={closeMenu}>
+          <a className="wordmark" href="#top" aria-label="Xenxoo After Dark home" onClick={closeMenu}>
             <span className="wordmark__symbol" aria-hidden="true">
               X
             </span>
@@ -179,18 +288,21 @@ function Index() {
             aria-label="Main navigation"
           >
             <a href="#events" onClick={closeMenu}>
-              Experiences
+              Events
+            </a>
+            <a href="#teams" onClick={closeMenu}>
+              Crew
             </a>
             <a href="#about" onClick={closeMenu}>
-              The idea
+              After Dark
             </a>
-            <a href="#how-it-works" onClick={closeMenu}>
-              The Xenxoo way
+            <a href="#register" onClick={closeMenu}>
+              Register
             </a>
           </nav>
 
-          <a className="header-cta" href="#events">
-            Explore the lineup <ArrowUpRight size={16} aria-hidden="true" />
+          <a className="header-cta" href="#register">
+            Register Now <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </header>
 
@@ -199,23 +311,23 @@ function Index() {
             <span className="eyebrow-sparkle" aria-hidden="true">
               <Sparkles size={14} />
             </span>
-            <span>A symposium for curious college minds</span>
+            <span>College Technical & Cultural Fest</span>
           </div>
           <h1 id="hero-title">
-            Your next big idea
+            XENXOO
             <br />
-            <span>starts here.</span>
+            <span>AFTER DARK</span>
           </h1>
           <p className="hero__intro">
-            A meeting point for bold thoughts, hands-on moments, and people who see what’s next
-            differently.
+            The night the campus comes alive. Technical battles, cultural stages, and the crews that
+            make it happen.
           </p>
           <div className="hero__actions">
             <a className="button-primary" href="#events">
-              See what’s on <ArrowRight size={17} aria-hidden="true" />
+              View All Events <ArrowRight size={17} aria-hidden="true" />
             </a>
-            <a className="button-text" href="#about">
-              The idea behind Xenxoo <ArrowDownRight size={17} aria-hidden="true" />
+            <a className="button-text" href="#teams">
+              Meet the Crew <Users size={17} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -223,16 +335,16 @@ function Index() {
         <div className="hero__bottom">
           <div className="hero__promise">
             <span className="hero__promise-icon" aria-hidden="true">
-              <Sparkles size={15} />
+              <Zap size={15} />
             </span>
             <span>
-              Think together.
+              Code. Compete.
               <br />
-              Experience more.
+              Create. Conquer.
             </span>
           </div>
           <a className="scroll-cue" href="#events">
-            <span>Scroll to discover</span>
+            <span>Scroll to events</span>
             <ArrowDown size={16} aria-hidden="true" />
           </a>
           <button
@@ -248,79 +360,89 @@ function Index() {
         </div>
       </section>
 
-      <div className="signal-strip" aria-label="Xenxoo event themes">
-        <span>Big conversations</span>
+      {/* ───────── SIGNAL STRIP ───────── */}
+      <div className="signal-strip" aria-label="Xenxoo After Dark highlights">
+        <span>Technical Events</span>
         <span className="signal-strip__spark" aria-hidden="true">
           ✳
         </span>
-        <span>Hands-on workshops</span>
+        <span>Non-Technical Battles</span>
         <span className="signal-strip__spark" aria-hidden="true">
           ✳
         </span>
-        <span>Culture in motion</span>
+        <span>Live Stages</span>
         <span className="signal-strip__spark" aria-hidden="true">
           ✳
         </span>
-        <span>Unexpected connections</span>
+        <span>Student Crews</span>
       </div>
 
+      {/* ───────── EVENTS ───────── */}
       <section className="events-section" id="events" aria-labelledby="events-title">
         <div className="section-shell">
           <div className="section-heading">
             <div className="section-heading__copy">
-              <p className="eyebrow">A first look at Xenxoo</p>
+              <p className="eyebrow">The Lineup</p>
               <h2 id="events-title">
-                Find your kind
+                Technical &
                 <br />
-                <span>of something.</span>
+                <span>Non-Technical</span>
               </h2>
             </div>
             <p className="section-heading__aside">
-              Explore the kinds of conversations, workshops, and cultural moments that could shape
-              Xenxoo. More event details are on the way.
+              Five hardcore technical events and seven cultural / fun events. Pick your battlefield.
             </p>
           </div>
 
           <div className="event-controls">
-            <div className="filter-list" role="group" aria-label="Filter experiences by type">
-              {eventCategories.map((category) => (
-                <button
-                  className={`filter-button${activeFilter === category ? " filter-button--active" : ""}`}
-                  key={category}
-                  type="button"
-                  aria-pressed={activeFilter === category}
-                  onClick={() => setActiveFilter(category)}
-                >
-                  {category}
-                </button>
-              ))}
+            <div className="filter-list" role="group" aria-label="Filter by event type">
+              <button
+                className={`filter-button${activeTab === "Technical" ? " filter-button--active" : ""}`}
+                type="button"
+                aria-pressed={activeTab === "Technical"}
+                onClick={() => setActiveTab("Technical")}
+              >
+                <Code2 size={15} aria-hidden="true" /> Technical
+              </button>
+              <button
+                className={`filter-button${activeTab === "Non-Technical" ? " filter-button--active" : ""}`}
+                type="button"
+                aria-pressed={activeTab === "Non-Technical"}
+                onClick={() => setActiveTab("Non-Technical")}
+              >
+                <Mic2 size={15} aria-hidden="true" /> Non-Technical
+              </button>
             </div>
-            <span className="event-count">{visibleExperiences.length} experiences</span>
+            <span className="event-count">{currentEvents.length} events</span>
           </div>
 
           <div className="experience-grid" aria-live="polite">
-            {visibleExperiences.map((experience) => (
-              <article className="experience-card" key={experience.number}>
+            {currentEvents.map((event, index) => (
+              <article className="experience-card" key={event.id}>
                 <div
-                  className={`experience-card__art experience-card__art--${experience.art}`}
+                  className={`experience-card__art experience-card__art--${index % 4 === 0 ? "horizon" : index % 4 === 1 ? "signal" : index % 4 === 2 ? "culture" : "orbit"}`}
                   aria-hidden="true"
                 >
-                  <span className="experience-card__art-label">XENXOO / {experience.number}</span>
+                  <span className="experience-card__art-label">
+                    XENXOO / {String(index + 1).padStart(2, "0")}
+                  </span>
                   <span className="experience-card__art-orbit" />
                   <span className="experience-card__art-orbit experience-card__art-orbit--inner" />
-                  <span className="experience-card__art-word">{experience.artTitle}</span>
-                  <span className="experience-card__art-index">{experience.number}</span>
+                  <span className="experience-card__art-word">{event.type}</span>
+                  <span className="experience-card__art-index">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                 </div>
                 <div className="experience-card__body">
                   <div className="experience-card__meta">
-                    <span className="category-pill">{experience.category}</span>
-                    <span>{experience.format}</span>
+                    <span className="category-pill">{event.type}</span>
+                    <span>{event.leads.length} coordinators</span>
                   </div>
-                  <h3>{experience.title}</h3>
-                  <p>{experience.description}</p>
+                  <h3>{event.title}</h3>
+                  <p>{event.description}</p>
                   <div className="experience-card__foot">
-                    <span>Experience preview</span>
-                    <ArrowUpRight size={17} aria-hidden="true" />
+                    <span>{event.leads.slice(0, 3).join(" · ")}{event.leads.length > 3 ? " +" : ""}</span>
+                    <Trophy size={16} aria-hidden="true" />
                   </div>
                 </div>
               </article>
@@ -329,94 +451,96 @@ function Index() {
         </div>
       </section>
 
+      {/* ───────── ABOUT ───────── */}
       <section className="about-section" id="about" aria-labelledby="about-title">
         <div className="section-shell about-layout">
           <div className="about-copy">
-            <p className="eyebrow">A different kind of gathering</p>
+            <p className="eyebrow">The Night Mode</p>
             <h2 id="about-title">
-              Not just a seat.
+              After Dark.
               <br />
-              <span>A point of view.</span>
+              <span>Full volume.</span>
             </h2>
           </div>
           <div className="about-detail">
             <p className="about-detail__lead">
-              Xenxoo brings college students together around ideas worth exploring—and experiences
-              worth stepping into.
+              Xenxoo After Dark is the college fest that runs on code, creativity and pure campus
+              energy. Technical events for the builders. Cultural stages for the performers.
             </p>
             <p>
-              Come for a new perspective. Stay for the conversation that takes you somewhere you
-              didn’t expect.
+              From AI chatbots and prompt engineering to talent shows, movie quizzes and chess —
+              this is where the night belongs to the students.
             </p>
-            <a className="button-text" href="#how-it-works">
-              Get the feeling <ArrowDownRight size={17} aria-hidden="true" />
-            </a>
           </div>
         </div>
       </section>
 
-      <section className="how-section" id="how-it-works" aria-labelledby="how-title">
+      {/* ───────── TEAMS / CREW ───────── */}
+      <section className="how-section" id="teams" aria-labelledby="teams-title">
         <div className="section-shell">
           <div className="how-heading">
             <div>
-              <p className="eyebrow">The Xenxoo way</p>
-              <h2 id="how-title">A little more than listening.</h2>
+              <p className="eyebrow">The People Behind It</p>
+              <h2 id="teams-title">Meet the Crew</h2>
             </div>
-            <p>Three ways to turn a day out into something that stays with you.</p>
+            <p>Design, registration, decoration, sponsors, media, photography and emcees — every team locked in.</p>
           </div>
 
-          <div className="principle-grid">
-            <article className="principle-card">
-              <span className="principle-card__number">01 / LISTEN</span>
-              <h3>Hear a new angle.</h3>
-              <p>Big questions land differently when someone else helps you see them.</p>
-              <span className="principle-card__mark" aria-hidden="true">↗</span>
-            </article>
-            <article className="principle-card principle-card--featured">
-              <span className="principle-card__number">02 / TRY</span>
-              <h3>Get your hands in it.</h3>
-              <p>Make, test, explore. The best way into an idea is to give it a go.</p>
-              <span className="principle-card__mark" aria-hidden="true">✳</span>
-            </article>
-            <article className="principle-card">
-              <span className="principle-card__number">03 / MEET</span>
-              <h3>Find your next people.</h3>
-              <p>Leave room for the unexpected conversation, collaboration, or hello.</p>
-              <span className="principle-card__mark" aria-hidden="true">∞</span>
-            </article>
+          <div className="principle-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+            {teams.map((team) => (
+              <article className="principle-card" key={team.name}>
+                <span className="principle-card__number">{team.name.toUpperCase()}</span>
+                <h3 style={{ fontSize: "1.15rem", marginBottom: "0.75rem" }}>{team.name}</h3>
+                <p style={{ fontSize: "0.9rem", lineHeight: 1.55 }}>
+                  {team.members.join(" · ")}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="closing-section" aria-labelledby="closing-title">
+      {/* ───────── REGISTER CTA ───────── */}
+      <section className="closing-section" id="register" aria-labelledby="register-title">
         <div className="closing-section__glow" aria-hidden="true" />
         <div className="closing-section__content">
-          <p className="eyebrow">For the curious, the bold, the almost-ready</p>
-          <h2 id="closing-title">
-            Bring your questions.
+          <p className="eyebrow">Entries Open</p>
+          <h2 id="register-title">
+            Ready for
             <br />
-            <span>Leave with more.</span>
+            <span>After Dark?</span>
           </h2>
+          <p style={{ maxWidth: "420px", margin: "0 auto 1.75rem", opacity: 0.85 }}>
+            Choose your event, bring your team, and step into the night. Registration details will be
+            updated here and on Instagram.
+          </p>
           <a className="button-primary" href="#events">
-            Explore the experiences <ArrowRight size={17} aria-hidden="true" />
+            Browse Events <ArrowRight size={17} aria-hidden="true" />
           </a>
-          <p className="closing-section__note">Xenxoo. A symposium for what’s next.</p>
+          <p className="closing-section__note">Xenxoo After Dark · Technical + Cultural Fest</p>
         </div>
       </section>
 
+      {/* ───────── FOOTER ───────── */}
       <footer className="site-footer">
-        <a className="wordmark wordmark--footer" href="#top" aria-label="Xenxoo, back to top">
-          <span className="wordmark__symbol" aria-hidden="true">X</span>
+        <a className="wordmark wordmark--footer" href="#top" aria-label="Xenxoo After Dark, back to top">
+          <span className="wordmark__symbol" aria-hidden="true">
+            X
+          </span>
           <span className="wordmark__text">XENXOO</span>
-          <span className="wordmark__period" aria-hidden="true">.</span>
+          <span className="wordmark__period" aria-hidden="true">
+            .
+          </span>
         </a>
-        <p>Big ideas. New energy. A place to meet in the middle.</p>
+        <p>After Dark. Full volume. Campus energy.</p>
         <div className="site-footer__links">
-          <a href="#events">Experiences</a>
-          <a href="#about">The idea</a>
-          <a href="#top">Back to top <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a href="#events">Events</a>
+          <a href="#teams">Crew</a>
+          <a href="#top">
+            Back to top <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
         </div>
-        <span className="site-footer__copyright">© Xenxoo</span>
+        <span className="site-footer__copyright">© Xenxoo After Dark</span>
       </footer>
     </main>
   );
