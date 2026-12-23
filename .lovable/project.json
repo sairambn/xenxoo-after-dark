@@ -1,5 +1,4 @@
 {
-  "schemaVersion": 1,
-  "template": "tanstack_start_ts_current",
-  "revision": "tanstack_start_ts_current-0081a52924e1"
+  "_note": "Lovable integration has been fully removed from this project. You can safely delete the entire .lovable directory.",
+  "removed": true
 }
