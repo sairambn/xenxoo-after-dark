@@ -2,7 +2,7 @@
 
 **Full-fledged college technical & cultural fest website.**
 
-Night-city energy. Burgundy / purple / electric blue. Real events. Real crews.
+Night-city energy. Technical + cultural events. Real crews.
 
 ## What’s live
 
@@ -19,7 +19,7 @@ Night-city energy. Burgundy / purple / electric blue. Real events. Real crews.
 ## Built with
 
 - TanStack Start + React 19
-- Tailwind + custom dark theme
+- Tailwind CSS v4 + custom dark theme
 - Lucide icons
 - Video assets: `xenxoo-loop.mp4` + city poster
 
@@ -32,10 +32,11 @@ npm install
 npm run dev
 ```
 
-## Lovable
+Open http://localhost:3000
 
-Continue editing in the [Lovable project](https://lovable.dev/projects/07072f98-a181-4e4a-ada3-e4ad874dcf9e).
-Changes made here sync back.
+## Deploy
+
+Push to the connected Vercel project or run `npm run build` and deploy the output.
 
 ---
 
