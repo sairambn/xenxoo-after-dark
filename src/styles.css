@@ -2,30 +2,22 @@
 @import "tailwindcss";
 
 :root {
-  /* Core surfaces */
   --bg: #050505;
   --bg-secondary: #101010;
   --surface: #171717;
   --surface-2: #1c1c1c;
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.14);
-
-  /* Accent — festival orange */
   --accent: #ff5a1f;
   --accent-soft: #ff9a3c;
   --accent-glow: rgba(255, 90, 31, 0.35);
   --highlight: #f5ebdd;
-
-  /* Text */
   --text: #ffffff;
   --text-muted: #a1a1a1;
   --text-dim: rgba(255, 255, 255, 0.55);
-
-  /* Type */
   --font-display: "Bebas Neue", "Arial Narrow", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-editorial: "Space Grotesk", system-ui, sans-serif;
-
   --radius: 16px;
   --radius-sm: 10px;
   --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.55);
@@ -101,7 +93,6 @@ a {
   overflow-x: hidden;
 }
 
-/* ───────── HERO ───────── */
 .hero {
   position: relative;
   min-height: 100svh;
@@ -150,7 +141,6 @@ a {
   pointer-events: none;
 }
 
-/* Header */
 .site-header {
   position: relative;
   z-index: 30;
@@ -250,7 +240,6 @@ a {
   box-shadow: 0 14px 36px var(--accent-glow);
 }
 
-/* Hero content */
 .hero__content {
   position: relative;
   z-index: 10;
@@ -298,6 +287,16 @@ a {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.hero__tagline {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
 }
 
 .hero__intro {
@@ -422,7 +421,6 @@ a {
   color: white;
 }
 
-/* Stats strip */
 .signal-strip {
   display: flex;
   flex-wrap: wrap;
@@ -445,7 +443,6 @@ a {
   color: var(--accent);
 }
 
-/* Sections */
 .section-shell {
   max-width: 1160px;
   margin: 0 auto;
@@ -492,7 +489,6 @@ a {
   line-height: 1.55;
 }
 
-/* Filters */
 .event-controls {
   display: flex;
   flex-wrap: wrap;
@@ -544,7 +540,6 @@ a {
   text-transform: uppercase;
 }
 
-/* Cards */
 .experience-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -556,8 +551,7 @@ a {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s,
-    box-shadow 0.3s;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s, box-shadow 0.3s;
 }
 
 .experience-card:hover {
@@ -680,7 +674,6 @@ a {
   color: rgba(255, 255, 255, 0.38);
 }
 
-/* About */
 .about-section {
   background: var(--bg-secondary);
   border-top: 1px solid var(--border);
@@ -721,7 +714,6 @@ a {
   line-height: 1.6;
 }
 
-/* Schedule & Crew */
 .how-section {
   background: var(--bg);
 }
@@ -801,15 +793,6 @@ a {
   line-height: 1.55;
 }
 
-.principle-card__mark {
-  position: absolute;
-  top: 1.3rem;
-  right: 1.3rem;
-  font-size: 1.1rem;
-  opacity: 0.3;
-}
-
-/* Register */
 .closing-section {
   position: relative;
   padding: clamp(4.5rem, 11vw, 7rem) 1.5rem;
@@ -860,7 +843,6 @@ a {
   letter-spacing: 0.04em;
 }
 
-/* Footer */
 .site-footer {
   padding: 2.85rem 1.5rem;
   border-top: 1px solid var(--border);
@@ -908,7 +890,6 @@ a {
   letter-spacing: 0.06em;
 }
 
-/* Responsive */
 @media (max-width: 900px) {
   .menu-toggle {
     display: inline-flex;
