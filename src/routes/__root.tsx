@@ -74,17 +74,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Xenxoo After Dark — Technical & Cultural Fest" },
+      { title: "XENXOO AFTER DARK — The Night. The Energy. The Legacy." },
       {
         name: "description",
         content:
-          "Xenxoo After Dark is a full-scale college fest with technical events, cultural stages, and student crews.",
+          "Where Technology Meets Talent. Where Creativity Meets Competition. Technical battles, cultural stages and unforgettable experiences.",
       },
       { name: "author", content: "Xenxoo" },
-      { property: "og:title", content: "Xenxoo After Dark" },
+      { property: "og:title", content: "XENXOO AFTER DARK" },
       {
         property: "og:description",
-        content: "Technical + Non-Technical events. Real crews. After-dark energy.",
+        content: "The night the campus comes alive. Code. Compete. Create. Conquer.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -98,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.ico" },
     ],
