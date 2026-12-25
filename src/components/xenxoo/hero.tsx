@@ -8,6 +8,22 @@ const date = EVENT_DATE
     )
   : "Date soon";
 
+// Kept out of the home strip so it stays as it was.
+const LATER_PHOTOS = [
+  "ashmita",
+  "giridharan",
+  "gowtham",
+  "jijin",
+  "karthikeyan-c",
+  "merlin",
+  "rithika",
+  "sameeha",
+  "saran",
+  "sharat",
+  "shiva",
+  "shunjay",
+];
+
 export function Hero() {
   return (
     <>
@@ -51,9 +67,12 @@ export function Hero() {
           </p>
         </div>
         <a className="strip" href="#crew" aria-label="Meet the crew">
-          {everyone.slice(0, 12).map(([name, file]) => (
-            <img key={name} src={face(file)} alt="" width={400} height={500} />
-          ))}
+          {everyone
+            .filter(([, file]) => !LATER_PHOTOS.includes(file))
+            .slice(0, 12)
+            .map(([name, file]) => (
+              <img key={name} src={face(file)} alt="" width={400} height={500} />
+            ))}
         </a>
       </div>
     </>
