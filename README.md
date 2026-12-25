@@ -1,43 +1,34 @@
-# Xenxoo After Dark
+# XENZO 2.O After Dark
 
-**Full-fledged college technical & cultural fest website.**
+Official website for **XENZO 2.O After Dark** — the technical & cultural fest from the Department of AI & ML, Jeppiaar Engineering College.
 
-Night-city energy. Technical + cultural events. Real crews.
+## Features
 
-## What’s live
+- Multi-page experience: Home, Missions, Schedule, Crew, Register
+- Official poster + teaser video
+- Crew portraits and event coordinators
+- Mission map, loadout, and registration form hooks
+- Dark GTA-inspired After Dark theme
 
-- **Hero** with cinematic video loop + after-dark atmosphere
-- **Technical Events**  
-  Paper Presentation · AI Chatbot · Website Duplication · Prompt Engineering · Error Debugging & Solve the Code
-- **Non-Technical Events**  
-  Movie Quiz · Talent Show · Buzzer to Buzzer · Guess the Top 10 · Cartoon · Chess · Mehandi
-- **Crew sections**  
-  Designing · Registration · Decoration · Sponsor · Editing & IG · Photography · Emcee  
-  (all names from the official team lists)
-- Clean navigation, filterable events, mobile menu, motion controls
-
-## Built with
-
-- TanStack Start + React 19
-- Tailwind CSS v4 + custom dark theme
-- Lucide icons
-- Video assets: `xenxoo-loop.mp4` + city poster
-
-## Local development
+## Develop
 
 ```bash
-git clone https://github.com/sairambn/xenxoo-after-dark.git
-cd xenxoo-after-dark
-npm install
-npm run dev
+bun install
+bun run dev
 ```
-
-Open http://localhost:3000
 
 ## Deploy
 
-Push to the connected Vercel project or run `npm run build` and deploy the output.
+Push to `main` — Vercel builds automatically.
 
----
+## Fill in later
 
-© Xenxoo After Dark
+In `src/components/xenxoo/data.ts`:
+
+- `EVENT_DATE`, `VENUE`, `FEE`, `PRIZE_POOL`, `DEADLINE`
+- `REGISTER_ENDPOINT` (from `apps-script/Code.gs`)
+
+## Credits
+
+Department of Artificial Intelligence and Machine Learning  
+Jeppiaar Engineering College
