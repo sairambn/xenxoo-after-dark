@@ -11,7 +11,6 @@ import {
 import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import xenzoCss from "../styles-xenzo.css?url";
 
 function NotFoundComponent() {
   return (
@@ -81,25 +80,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Where Technology Meets Talent. Where Creativity Meets Competition. Technical battles, cultural stages and unforgettable experiences.",
       },
-      { name: "author", content: "Xenzo" },
+      { name: "author", content: "Xenzo 2.O" },
       { property: "og:title", content: "XENZO 2.O AFTER DARK" },
       {
         property: "og:description",
         content: "The night the campus comes alive. Code. Compete. Create. Conquer.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "/xenxoo-city.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "stylesheet", href: xenzoCss },
+      {
+        rel: "stylesheet",
+        href: appCss,
+      },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Passion+One:wght@400;700&family=Archivo:wght@400;500;600;700&family=Anek+Tamil:wght@500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@700&family=Passion+One:wght@400;700;900&family=Archivo:wght@500;600;700;800&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
