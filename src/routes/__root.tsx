@@ -11,6 +11,7 @@ import {
 import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import xenzoCss from "../styles-xenzo.css?url";
 
 function NotFoundComponent() {
   return (
@@ -74,14 +75,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "XENXOO AFTER DARK — The Night. The Energy. The Legacy." },
+      { title: "XENZO 2.O AFTER DARK — The Night. The Energy. The Legacy." },
       {
         name: "description",
         content:
           "Where Technology Meets Talent. Where Creativity Meets Competition. Technical battles, cultural stages and unforgettable experiences.",
       },
-      { name: "author", content: "Xenxoo" },
-      { property: "og:title", content: "XENXOO AFTER DARK" },
+      { name: "author", content: "Xenzo" },
+      { property: "og:title", content: "XENZO 2.O AFTER DARK" },
       {
         property: "og:description",
         content: "The night the campus comes alive. Code. Compete. Create. Conquer.",
@@ -90,15 +91,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
+      { rel: "stylesheet", href: appCss },
+      { rel: "stylesheet", href: xenzoCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Passion+One:wght@400;700&family=Archivo:wght@400;500;600;700&family=Anek+Tamil:wght@500;600&display=swap",
       },
       { rel: "icon", href: "/favicon.ico" },
     ],
