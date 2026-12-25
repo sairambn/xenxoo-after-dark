@@ -154,18 +154,18 @@ export const teams = [
       "Juanita Gloriosa J",
       "Rithika J",
       "Ashwin S",
-      "Balaji",
+      "Balaji P",
       "Gowtham V",
       "Yukesh T",
     ],
   },
   {
     name: "Photography",
-    members: ["Jones", "Ashwin S", "Gowtham V", "Balaji"],
+    members: ["Jones Oswin M", "Ashwin S", "Gowtham V", "Balaji P"],
   },
   {
     name: "Emcee",
-    members: ["Janashri", "Harini M", "Tanu Shri R", "Siva Bharathi M"],
+    members: ["Janani G D", "Harini M", "Tanu Shri R", "Siva Bharathi M"],
   },
 ];
 
@@ -179,15 +179,18 @@ export const schedule = [
   { time: "01:30 PM", title: "Event closes", note: "9:30 AM to 1:30 PM" },
 ];
 
-export const EVENT_DATE = "";
+// ---- Fill these in as they are confirmed. Empty values show "To be announced". ----
+export const EVENT_DATE = ""; // e.g. "2027-02-19T09:00:00+05:30" (also switches on the countdown)
 export const VENUE = "";
 export const FEE = "";
 export const PRIZE_POOL = "";
 export const DEADLINE = "";
+// Web app URL from apps-script/Code.gs. The registration form stays closed while this is empty.
 export const REGISTER_ENDPOINT = "";
 
 export const allEvents: EventItem[] = [...technicalEvents, ...nonTechnicalEvents];
 
+// Coordinator and crew name -> portrait file in public/crew.
 export const photos: Record<string, string> = {
   "Asir Sharon VD": "asr-sharan",
   "Agilan MU": "agilan",
@@ -210,28 +213,20 @@ export const photos: Record<string, string> = {
   "Vivekanandaa Santhanam": "vivek",
   "Yukesh T": "yukesh",
   "Yuvasri R": "yuvesri",
-  "Ashmita E": "ashmita",
-  "Giridharan M": "giridharan",
-  "Gowtham V": "gowtham",
-  "Jijin Vince S A": "jijin",
-  "Karthikeyan C": "karthikeyan-c",
-  "Merlin Devi C": "merlin",
-  "Rithika J": "rithika",
-  "Saran V": "saran",
-  "Sharat G": "sharat",
-  "Shiva Sankar Jena": "shiva",
-  "Shunjay Kassi P R": "shunjay",
 };
 
+// Photos supplied without a matching name in the lists above.
 export const morePeople: [name: string, file: string][] = [
   ["Berin M", "berin"],
   ["Hareez Ahamed Z", "hareez"],
   ["Karthikeyan Y", "karthikeyan-y"],
   ["Kishore N", "kishore"],
-  ["Sameeha", "sameeha"],
   ["Shamrin S", "shamrin"],
 ];
 
 export const INSTAGRAM = "https://www.instagram.com/aiml_jeppiaar/";
 export const ORGANISER = "Department of AI and ML, Jeppiaar Engineering College";
+
+// Optional licensed photo for the front page, e.g. "bg/palace.jpg" inside public/.
+// While empty, the site draws its own palace backdrop.
 export const BACKDROP_PHOTO = "";
