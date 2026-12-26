@@ -25,7 +25,7 @@ import {
   getFactRows,
   getFaqs,
   thumbUrl,
-} from './data.js?v=poster-design-20261226';
+} from './data.js?v=entry-fast-20261226';
 import { icon } from './icons.js';
 import { isDriveConfigured, savePassToDrive } from './drive.js';
 import { isFirebaseConfigured, savePassToFirestore, saveRegistrationToFirestore } from './firebase.js';
@@ -79,10 +79,13 @@ function listFormat(items) {
 }
 
 function pictureMarkup(name, className, priority = '') {
-  const prio = priority ? ` fetchpriority="${priority}"` : '';
+  const eager = priority === 'high';
+  const sourceAttr = eager ? 'srcset' : 'data-srcset';
+  const imageAttr = eager ? 'src' : 'data-src';
+  const priorityAttr = eager ? ' fetchpriority="high"' : ' loading="lazy" fetchpriority="low"';
   return `<picture>
-    <source media="(max-width: 700px)" srcset="${artUrl(`s/${name}`)}">
-    <img class="${className}" src="${artUrl(name)}" alt="" decoding="async"${prio}>
+    <source media="(max-width: 700px)" ${sourceAttr}="${artUrl(`s/${name}`)}">
+    <img class="${className}" ${imageAttr}="${artUrl(name)}" alt="" decoding="async"${priorityAttr}>
   </picture>`;
 }
 
@@ -322,7 +325,7 @@ function renderHomeView() {
   return `
     <section class="dive" id="dive-hero" aria-labelledby="poster-title">
       <div class="dive-view">
-        <img class="sky" src="${artUrl('sunset')}" alt="" width="2601" height="1431" decoding="async">
+        <img class="sky" src="${artUrl('sunset')}" alt="" width="2601" height="1431" decoding="async" fetchpriority="high">
         <div class="dive-scrim" aria-hidden="true"></div>
         <div class="birds" aria-hidden="true">
           ${pictureMarkup('left', 'bird left')}
@@ -1707,14 +1710,22 @@ window.addEventListener('hashchange', () => {
 
 // ---------- Idle Prefetch for 0ms Route Transitions ----------
 function warmAssetsOnIdle() {
-  const urls = [
-    assetUrl('art/sunset.webp'),
-    assetUrl('art/mustang.png'),
-    assetUrl('art/armory-wall.jpg'),
-    assetUrl('art/workbench.jpg'),
-  ];
-  const run = () => {
-    for (const href of urls) {
+  // Load decorative hero layers only after the first screen has painted.
+  const loadHeroLayers = () => {
+    document.querySelectorAll('picture img[data-src]').forEach((img) => {
+      const source = img.parentElement?.querySelector('source[data-srcset]');
+      if (source) {
+        source.srcset = source.dataset.srcset;
+        source.removeAttribute('data-srcset');
+      }
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    });
+  };
+
+  // Non-critical showcase photos should never compete with the opening frame.
+  const prefetchShowcase = () => {
+    for (const href of [assetUrl('art/mustang.png'), assetUrl('art/armory-wall.jpg'), assetUrl('art/workbench.jpg')]) {
       if (document.querySelector(`link[rel="prefetch"][href="${href}"]`)) continue;
       const link = document.createElement('link');
       link.rel = 'prefetch';
@@ -1723,10 +1734,15 @@ function warmAssetsOnIdle() {
       document.head.appendChild(link);
     }
   };
+
+  const run = () => {
+    loadHeroLayers();
+    window.setTimeout(prefetchShowcase, 1800);
+  };
   if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(run, { timeout: 2500 });
+    window.requestIdleCallback(run, { timeout: 1200 });
   } else {
-    window.setTimeout(run, 1200);
+    window.setTimeout(run, 700);
   }
 }
 
