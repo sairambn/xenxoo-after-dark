@@ -86,12 +86,12 @@ export function Home() {
   return (
     <>
       <Hero />
-      <section className="block promo-block" aria-label="Official poster and teaser">
+      <section className="block promo-block" aria-label="Official artwork and teaser">
         <div className="promo-grid">
           <figure className="promo-poster">
             <img
-              src="/promo/xenzo-poster.png"
-              alt="XENZO 2.0 official poster"
+              src="/xenxoo-city.jpg"
+              alt="Atmospheric artwork for XENZO 2.O After Dark"
               width={900}
               height={1200}
               loading="eager"
@@ -99,7 +99,7 @@ export function Home() {
           </figure>
           <div className="promo-side">
             <p className="eyebrow">Official teaser</p>
-            <h2>We come back again</h2>
+            <h2>After dark, the city comes alive.</h2>
             <p>
               From the Department of AI & ML at Jeppiaar Engineering College — technical
               battles, cultural stages, and the crews that make After Dark happen.
@@ -109,9 +109,9 @@ export function Home() {
               controls
               playsInline
               preload="metadata"
-              poster="/promo/xenzo-poster.png"
+              poster="/xenxoo-city.jpg"
             >
-              <source src="/promo/xenzo-teaser.mp4" type="video/mp4" />
+              <source src="/xenxoo-loop.mp4" type="video/mp4" />
             </video>
             <a className="btn" href="#events">
               Explore missions
