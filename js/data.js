@@ -114,10 +114,10 @@ export const NON_TECHNICAL_EVENTS = [
     leads: ['Barath V', 'Saran V', 'Shiva Sankar Jena'],
   },
   {
-    id: 'cartoon',
+    id: 'carrom',
     type: 'Non-Technical',
-    title: 'Cartoon',
-    description: 'Create and present cartoon concepts or strips. Imagination takes the stage.',
+    title: 'Carrom',
+    description: 'A classic tabletop game of skill, aim and strategy. Bring your best shots to the board.',
     leads: ['Ruthra S'],
   },
   {
@@ -274,7 +274,7 @@ export const MAP_PINS = {
   talent: { x: 72, y: 29, icon: 'micVocal', short: 'Talent Show' },
   buzzer: { x: 55, y: 46, icon: 'bellRing', short: 'Buzzer to Buzzer' },
   top10: { x: 73, y: 58, icon: 'listOrdered', short: 'Guess the Top 10' },
-  cartoon: { x: 57, y: 72, icon: 'smile', short: 'Cartoon' },
+  carrom: { x: 57, y: 72, icon: 'circle-dot', short: 'Carrom' },
   chess: { x: 43, y: 86, icon: 'crown', short: 'Chess' },
   mehandi: { x: 72, y: 82, icon: 'flower2', short: 'Mehandi' },
 };
