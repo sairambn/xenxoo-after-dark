@@ -22,9 +22,10 @@
   --line: rgba(241, 233, 214, 0.14);
   --line-dark: rgba(13, 12, 10, 0.22);
 
-  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
-  --font-cond: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --font-cond: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
   --gutter: max(20px, (100vw - 1260px) / 2);
@@ -47,9 +48,20 @@ body {
   margin: 0;
   background: var(--ink-bg);
   color: var(--bone);
-  font: 400 16px/1.6 var(--font-body);
+  font: 400 16px/1.62 var(--font-body);
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+time, .num, .count, .coord-count, .spec-row dd, .garage-spec strong, .strip-frame i, .pass-pill b {
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* Lightweight tactile micro-grain (0ms GPU cost vs live feTurbulence!) */
@@ -94,15 +106,28 @@ ul, ol, menu { margin: 0; padding: 0; list-style: none; }
 .xx h1, .xx h2, .xx h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 0.015em;
-  line-height: 0.96;
+  letter-spacing: -0.008em;
+  line-height: 0.9;
+  text-wrap: balance;
 }
 
-.xx h1 { font-size: clamp(3.2rem, 9vw, 7.6rem); }
-.xx h2 { font-size: clamp(2.1rem, 4.8vw, 3.8rem); color: var(--bone); }
-.xx h3 { font-family: var(--font-cond); font-weight: 700; line-height: 1.08; }
+.xx h1 { font-size: clamp(3.6rem, 10vw, 8.6rem); letter-spacing: -0.015em; }
+.xx h2 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); color: var(--bone); letter-spacing: -0.01em; }
+.xx h3 { font-family: var(--font-cond); font-weight: 800; line-height: 1.02; }
+
+/* Signature editorial italic serif contrast */
+.xx h1 em,
+.xx h2 em,
+.serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--brass);
+}
 
 .mono-kicker {
   display: inline-flex;
@@ -163,8 +188,8 @@ ul, ol, menu { margin: 0; padding: 0; list-style: none; }
   background: var(--crimson);
   color: var(--bone);
   border: 1px solid var(--crimson);
-  font: 600 0.92rem/1 var(--font-cond);
-  letter-spacing: 0.12em;
+  font: 800 1rem/1 var(--font-cond);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
   transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
@@ -279,10 +304,10 @@ button.btn:disabled {
 .mark {
   display: inline-flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 5px;
   margin-right: auto;
-  font: 400 1.65rem/1 var(--font-display);
-  letter-spacing: 0.04em;
+  font: 900 1.85rem/0.9 var(--font-display);
+  letter-spacing: 0.02em;
   color: var(--bone);
   white-space: nowrap;
 }
@@ -444,7 +469,7 @@ button.btn:disabled {
 
 .intro-wordmark {
   margin: 0;
-  font: 400 clamp(4.2rem, 16vw, 12rem)/0.92 var(--font-display);
+  font: 900 clamp(4.6rem, 17vw, 13rem)/0.86 var(--font-display);
   letter-spacing: 0.03em;
   color: var(--bone);
 }
@@ -573,11 +598,12 @@ button.btn:disabled {
 
 .dive-title h1 {
   margin: 0;
-  font-size: clamp(4.2rem, min(16vw, 24svh), 12.6rem);
-  line-height: 0.88;
-  letter-spacing: 0.01em;
+  font-size: clamp(5rem, min(18vw, 27svh), 14.2rem);
+  font-weight: 900;
+  line-height: 0.84;
+  letter-spacing: -0.02em;
   color: var(--bone);
-  text-shadow: 0 18px 48px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 22px 54px rgba(0, 0, 0, 0.78);
 }
 
 .dive-title h1 span {
@@ -586,10 +612,12 @@ button.btn:disabled {
 
 .dive-title .tagline {
   margin: 14px 0 0;
-  font: 600 clamp(1.15rem, 2.4vw, 1.75rem)/1.2 var(--font-cond);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  font: 400 clamp(1.55rem, 3.4vw, 2.5rem)/1.15 var(--font-serif);
+  font-style: italic;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: var(--sand);
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
 }
 
 .dive-cta-row {
@@ -641,7 +669,7 @@ button.btn:disabled {
 
 .dive-end p {
   margin: 0 0 22px;
-  font: 400 clamp(2.8rem, 7vw, 6.2rem)/0.95 var(--font-display);
+  font: 900 clamp(3rem, 7.6vw, 6.8rem)/0.9 var(--font-display);
   text-transform: uppercase;
   color: var(--bone);
   text-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
@@ -722,8 +750,13 @@ button.btn:disabled {
 }
 
 .manifesto-copy h2 em {
-  font-style: normal;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
   color: var(--crimson);
+  font-size: 1.06em;
+  letter-spacing: -0.01em;
 }
 
 .spec-ledger {
@@ -749,7 +782,7 @@ button.btn:disabled {
 .spec-row dd {
   margin: 0;
   text-align: right;
-  font: 600 1.2rem/1.1 var(--font-cond);
+  font: 800 1.45rem/1 var(--font-cond);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--bone);
@@ -838,8 +871,8 @@ button.btn:disabled {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -56%);
-  font: 400 clamp(12rem, 34vw, 30rem)/0.8 var(--font-display);
-  letter-spacing: -0.02em;
+  font: 900 clamp(14rem, 38vw, 34rem)/0.78 var(--font-display);
+  letter-spacing: -0.03em;
   color: rgba(241, 233, 214, 0.045);
   pointer-events: none;
   user-select: none;
@@ -903,7 +936,7 @@ button.btn:disabled {
 
 .garage-spec strong {
   display: block;
-  font: 400 clamp(2rem, 3.8vw, 3rem)/1 var(--font-display);
+  font: 900 clamp(2.3rem, 4.2vw, 3.4rem)/0.94 var(--font-display);
   color: var(--bone);
 }
 
@@ -1300,8 +1333,9 @@ button.btn:disabled {
 }
 
 .brief h3 {
-  font: 400 clamp(2.1rem, 3.6vw, 3rem)/0.98 var(--font-display);
+  font: 900 clamp(2.4rem, 4vw, 3.4rem)/0.9 var(--font-display);
   text-transform: uppercase;
+  letter-spacing: -0.01em;
   color: var(--bone);
 }
 
@@ -1353,9 +1387,9 @@ button.btn:disabled {
 }
 
 .list strong {
-  font: 700 clamp(1.3rem, 2.4vw, 1.85rem)/1.06 var(--font-cond);
+  font: 800 clamp(1.45rem, 2.7vw, 2.1rem)/1 var(--font-cond);
   text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: var(--bone);
 }
 
@@ -1448,8 +1482,8 @@ button.btn:disabled {
 }
 
 .block.page ul.list > li.row strong {
-  font: 400 2rem/1 var(--font-display);
-  letter-spacing: 0.015em;
+  font: 900 2.25rem/0.92 var(--font-display);
+  letter-spacing: -0.005em;
   color: var(--bone);
 }
 
@@ -1648,7 +1682,7 @@ button.btn:disabled {
 }
 
 .timetable .slot-title {
-  font: 400 clamp(1.5rem, 2.8vw, 2.2rem)/1 var(--font-display);
+  font: 900 clamp(1.8rem, 3.2vw, 2.5rem)/0.94 var(--font-display);
   text-transform: uppercase;
   color: var(--bone);
 }
@@ -1692,7 +1726,7 @@ button.btn:disabled {
 
 .facts dd {
   margin: 6px 0 0;
-  font: 600 1.35rem/1.1 var(--font-cond);
+  font: 800 1.55rem/1 var(--font-cond);
   text-transform: uppercase;
   color: var(--bone);
 }
@@ -1786,7 +1820,7 @@ button.btn:disabled {
 .info-cell strong {
   display: block;
   margin-top: 6px;
-  font: 600 1.25rem/1.15 var(--font-cond);
+  font: 800 1.45rem/1.05 var(--font-cond);
   text-transform: uppercase;
   color: var(--bone);
 }
@@ -1806,7 +1840,7 @@ button.btn:disabled {
   gap: 12px;
   padding: 22px 24px;
   background: var(--walnut);
-  font: 600 1.1rem/1 var(--font-cond);
+  font: 800 1.3rem/1 var(--font-cond);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   transition: background 0.16s ease, color 0.16s ease;
@@ -1875,7 +1909,7 @@ button.btn:disabled {
   gap: 6px;
   background: var(--walnut-2);
   color: var(--brass);
-  font: 400 clamp(2.8rem, 6vw, 4.2rem)/1 var(--font-display);
+  font: 900 clamp(3rem, 6.4vw, 4.5rem)/0.92 var(--font-display);
 }
 
 .person .mug > span small {
@@ -1986,7 +2020,7 @@ button.btn:disabled {
   gap: 8px;
   background: var(--walnut-2);
   color: var(--brass);
-  font: 400 5.4rem/1 var(--font-display);
+  font: 900 5.8rem/0.92 var(--font-display);
 }
 
 .profile-monogram small {
@@ -2004,7 +2038,7 @@ button.btn:disabled {
 
 .profile-body h2 {
   margin: 0 0 14px;
-  font: 400 clamp(2.1rem, 4.5vw, 3rem)/0.98 var(--font-display);
+  font: 900 clamp(2.4rem, 4.8vw, 3.4rem)/0.9 var(--font-display);
   color: var(--bone);
 }
 
@@ -2106,7 +2140,7 @@ button.btn:disabled {
 
 .pass-art-text p {
   margin: 0;
-  font: 400 clamp(2.6rem, 7vw, 4.2rem)/0.92 var(--font-display);
+  font: 900 clamp(3rem, 7.6vw, 4.8rem)/0.86 var(--font-display);
   color: var(--bone);
 }
 
@@ -2117,8 +2151,9 @@ button.btn:disabled {
 
 .pass-player {
   margin: 0 0 4px;
-  font: 400 clamp(2rem, 6vw, 3.2rem)/0.98 var(--font-display);
+  font: 900 clamp(2.4rem, 6.8vw, 3.8rem)/0.9 var(--font-display);
   text-transform: uppercase;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
   color: var(--ink-bg);
 }
@@ -2142,7 +2177,7 @@ button.btn:disabled {
   gap: 12px;
   padding: 11px 0;
   border-bottom: 1px solid rgba(13, 12, 10, 0.12);
-  font: 600 1.05rem/1.2 var(--font-cond);
+  font: 800 1.22rem/1.1 var(--font-cond);
   text-transform: uppercase;
 }
 
@@ -2222,7 +2257,7 @@ button.btn:disabled {
   padding: 0 0 10px;
   border-bottom: 1px solid var(--ink-bg);
   margin-bottom: 6px;
-  font: 400 1.7rem/1 var(--font-display);
+  font: 900 1.95rem/0.95 var(--font-display);
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--ink-bg);
@@ -2268,7 +2303,7 @@ button.btn:disabled {
   gap: 7px;
   padding: 8px 13px;
   border: 1px solid rgba(13, 12, 10, 0.35);
-  font: 600 0.88rem/1 var(--font-cond);
+  font: 800 0.98rem/1 var(--font-cond);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-bg);
@@ -2322,7 +2357,7 @@ button.btn:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  font: 600 1.2rem/1.2 var(--font-cond);
+  font: 800 1.4rem/1.1 var(--font-cond);
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--bone);
@@ -2385,7 +2420,7 @@ button.btn:disabled {
 .passed-band p { margin: 0; font-size: 0.88rem; color: var(--sand); }
 
 .passed-band .passed-title {
-  font: 400 1.35rem/1 var(--font-display);
+  font: 900 1.55rem/0.94 var(--font-display);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--brass);

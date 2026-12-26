@@ -384,7 +384,7 @@ function renderHomeView() {
       <div class="garage-top">
         <div>
           <span class="mono-kicker">Show up ready</span>
-          <h2 id="garage-title">Pick your lane. Claim your pass.</h2>
+          <h2 id="garage-title">Pick your lane. <em>Claim your pass.</em></h2>
         </div>
         <a class="btn brass" href="#pass">${icon('ticket', 16)} Build your pass</a>
       </div>
@@ -993,7 +993,7 @@ function renderShell() {
       <div class="foot">
         <div>
           <a class="mark" href="#home">${formatWordmark()}</a>
-          <p style="margin:0 0 8px;color:var(--muted)">${esc(FEST_CONFIG.tagline)}</p>
+          <p style="margin:0 0 8px;color:var(--sand);font-family:var(--font-serif);font-style:italic;font-size:1.22rem">${esc(FEST_CONFIG.tagline)}</p>
           <a class="foot-ig" href="${esc(FEST_CONFIG.instagramUrl)}" target="_blank" rel="noreferrer">
             ${icon('instagram', 15)} ${esc(FEST_CONFIG.instagramHandle)}
           </a>
