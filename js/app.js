@@ -25,7 +25,7 @@ import {
   getFactRows,
   getFaqs,
   thumbUrl,
-} from './data.js?v=entry-fast-20261226';
+} from './data.js?v=entry-fast-20261226b';
 import { icon } from './icons.js';
 import { isDriveConfigured, savePassToDrive } from './drive.js';
 import { isFirebaseConfigured, savePassToFirestore, saveRegistrationToFirestore } from './firebase.js';
@@ -332,10 +332,10 @@ function renderHomeView() {
           ${pictureMarkup('right', 'bird right')}
         </div>
         ${pictureMarkup('medal', 'medal')}
-        ${pictureMarkup('tl', 'corner t l', 'high')}
-        ${pictureMarkup('tr', 'corner t r', 'high')}
-        ${pictureMarkup('bl', 'corner b l', 'high')}
-        ${pictureMarkup('br', 'corner b r', 'high')}
+        ${pictureMarkup('tl', 'corner t l')}
+        ${pictureMarkup('tr', 'corner t r')}
+        ${pictureMarkup('bl', 'corner b l')}
+        ${pictureMarkup('br', 'corner b r')}
         <div class="dive-title">
           <span class="dive-eyebrow">${esc(FEST_CONFIG.departmentShort)}</span>
           <h1 id="poster-title">${formatWordmark()}</h1>
