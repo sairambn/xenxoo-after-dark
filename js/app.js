@@ -4,6 +4,7 @@
 
 import {
   ALL_EVENTS,
+  COORDINATOR_PHONES,
   CREW_TEAMS,
   EVERYONE_CREW,
   FEST_CONFIG,
@@ -229,6 +230,7 @@ function renderTimetable() {
 
 function renderPersonFigure(name, file) {
   const { lead, text } = getCrewRole(name);
+  const phone = COORDINATOR_PHONES[cleanName(name)] || '';
   const media = file
     ? `<img src="${thumbUrl(file)}" alt="" loading="lazy" width="400" height="500">`
     : `<span aria-hidden="true">${esc(name.charAt(0))}<small>Photo soon</small></span>`;
@@ -241,6 +243,7 @@ function renderPersonFigure(name, file) {
     <figcaption>
       <strong>${esc(name)}</strong>
       <small>${esc(text)}</small>
+      ${phone ? `<small class="coord-phone">${esc(phone)}</small>` : ''}
     </figcaption>
   </figure>`;
 }
@@ -547,14 +550,66 @@ function renderEventDetailView(ev) {
   const prev = ALL_EVENTS[(idx - 1 + ALL_EVENTS.length) % ALL_EVENTS.length];
   const next = ALL_EVENTS[(idx + 1) % ALL_EVENTS.length];
   const related = ALL_EVENTS.filter((e) => e.type === ev.type && e.id !== ev.id);
+  const kickerParts = [`Mission ${getEventIndexLabel(ev.id)}`, show ? 'Culture' : 'Technical'];
+  if (ev.codename) kickerParts.push(ev.codename);
+
+  const renderCoordCards = (names) =>
+    `<div class="people">${names
+      .map((name) => renderPersonFigure(name, PHOTO_MAP[cleanName(name)]))
+      .join('')}</div>`;
+
+  const leadSection = ev.leadGroups
+    ? Object.entries(ev.leadGroups)
+        .map(
+          ([yearLabel, names]) => `
+            <div class="year-group">
+              <h3 class="year-label">${esc(yearLabel)} Coordinators</h3>
+              ${renderCoordCards(names)}
+            </div>`
+        )
+        .join('')
+    : renderCoordCards(ev.leads);
+
+  const highlightsHtml = ev.highlights?.length
+    ? `<div class="detail-panel">
+        <span class="mono-kicker">${esc(ev.highlightsTitle || 'Highlights')}</span>
+        <ul class="bullet-ledger">${ev.highlights.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>
+      </div>`
+    : '';
+
+  const agendaHtml = ev.agenda?.length
+    ? `<div class="detail-panel">
+        <span class="mono-kicker">Event Agenda</span>
+        <ol class="mini-agenda">${ev.agenda
+          .map(([t, label]) => `<li><time>${esc(t)}</time><span>${esc(label)}</span></li>`)
+          .join('')}</ol>
+      </div>`
+    : '';
+
+  const criteriaHtml = ev.criteria?.length
+    ? `<div class="detail-panel">
+        <span class="mono-kicker">Evaluation Criteria</span>
+        <dl class="criteria-list">${ev.criteria
+          .map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
+          .join('')}</dl>
+      </div>`
+    : '';
+
+  const rulesHtml = ev.rules?.length
+    ? `<div class="detail-panel">
+        <span class="mono-kicker">Rules &amp; Guidelines</span>
+        <ol class="rules-list">${ev.rules.map((rule) => `<li>${esc(rule)}</li>`).join('')}</ol>
+      </div>`
+    : '';
 
   return `
     <section class="brief-hero ${show ? 'show' : 'tech'}">
       <a class="breadcrumb" href="#events">${icon('arrowLeft', 15)} All missions</a>
       <div class="hero-kicker-row">
-        <p class="hero-kicker">Mission ${getEventIndexLabel(ev.id)} · ${show ? 'Culture' : 'Technical'}</p>
+        <p class="hero-kicker">${esc(kickerParts.join(' · '))}</p>
       </div>
       <h1>${esc(ev.title)}</h1>
+      ${ev.subtitle ? `<p class="hero-sub">${esc(ev.subtitle)}</p>` : ''}
       <p class="hero-desc">${esc(ev.description)}</p>
       <div class="hero-actions">
         <a class="btn" href="#register-${esc(ev.id)}">Register for this ${icon('arrowRight', 16)}</a>
@@ -564,22 +619,25 @@ function renderEventDetailView(ev) {
 
     <section class="block">
       <div class="info-strip">
-        <div class="info-cell"><span>Timing</span><strong>${esc(FEST_CONFIG.timing)}</strong></div>
-        <div class="info-cell"><span>Date</span><strong>${esc(FEST_CONFIG.date || 'TBA')}</strong></div>
-        <div class="info-cell"><span>Venue</span><strong>${esc(FEST_CONFIG.venue || 'TBA')}</strong></div>
-        <div class="info-cell"><span>Fee &amp; Prize</span><strong>${esc(FEST_CONFIG.fee || 'TBA')}</strong></div>
+        <div class="info-cell"><span>Date</span><strong>${esc(ev.date || FEST_CONFIG.date || 'TBA')}</strong></div>
+        <div class="info-cell"><span>Timing</span><strong>${esc(ev.time || FEST_CONFIG.timing)}</strong></div>
+        <div class="info-cell"><span>Venue</span><strong>${esc(ev.venue || FEST_CONFIG.venue || 'TBA')}</strong></div>
+        <div class="info-cell"><span>Team Size</span><strong>${esc(ev.teamSize || 'TBA')}</strong></div>
       </div>
-      <p class="soon">Team size, duration, entry fee, prize and rules will be published here.</p>
 
-      <div class="section-head" style="margin-top:48px">
+      ${
+        highlightsHtml || agendaHtml || criteriaHtml || rulesHtml
+          ? `<div class="detail-grid">${highlightsHtml}${criteriaHtml}${agendaHtml}${rulesHtml}</div>`
+          : `<p class="soon">Detailed rules, rounds, and venue timings will be announced by the coordinators soon.</p>`
+      }
+
+      <div class="section-head" style="margin-top:52px">
         <div>
           <span class="mono-kicker">Event desk</span>
           <h2>Coordinators</h2>
         </div>
       </div>
-      <div class="people">
-        ${ev.leads.map((name) => renderPersonFigure(name, PHOTO_MAP[cleanName(name)])).join('')}
-      </div>
+      ${leadSection}
 
       <nav class="event-pager" aria-label="Previous and next missions">
         <a href="#event-${esc(prev.id)}">${icon('arrowLeft', 16)} <span>${esc(prev.title)}</span></a>
@@ -686,7 +744,7 @@ function populateCrewDialog(idx) {
   const wrapped = ((idx % list.length) + list.length) % list.length;
   state.activeCrewIndex = wrapped;
   const [name, file] = list[wrapped];
-  const { leads, teams } = getCrewDetails(name);
+  const { leads, teams, designTask } = getCrewDetails(name);
   const dialog = document.getElementById('crew-dialog');
   const body = document.getElementById('crew-dialog-body');
   if (!dialog || !body) return;
@@ -707,6 +765,16 @@ function populateCrewDialog(idx) {
           ? `<h3>Leads</h3><div class="profile-links">${leads
               .map((ev) => `<a href="#event-${esc(ev.id)}" data-close-dialog>${esc(ev.title)}</a>`)
               .join('')}</div>`
+          : ''
+      }
+      ${
+        designTask
+          ? `<h3>Designing Assignment</h3><p>${esc(designTask)}</p>`
+          : ''
+      }
+      ${
+        COORDINATOR_PHONES[cleanName(name)]
+          ? `<h3>Contact</h3><p><a class="link" href="tel:${COORDINATOR_PHONES[cleanName(name)].replace(/\s+/g, '')}">${esc(COORDINATOR_PHONES[cleanName(name)])}</a></p>`
           : ''
       }
       ${
