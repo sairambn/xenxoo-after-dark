@@ -25,7 +25,7 @@ import {
   getFactRows,
   getFaqs,
   thumbUrl,
-} from './data.js?v=entry-fast-20261226c';
+} from './data.js?v=entry-fast-20261226d';
 import { icon } from './icons.js';
 import { isDriveConfigured, savePassToDrive } from './drive.js';
 import { isFirebaseConfigured, savePassToFirestore, saveRegistrationToFirestore } from './firebase.js';
