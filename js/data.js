@@ -325,13 +325,19 @@ export const PHOTO_CREW = [...Object.entries(PHOTO_MAP), ...EXTRA_CREW].sort((a,
   a[0].localeCompare(b[0])
 );
 
-export const ALL_CREW_NAMES_NO_PHOTO = [
-  ...new Set([
-    ...CREW_TEAMS.flatMap((team) => team.members),
-    ...ALL_EVENTS.flatMap((ev) => ev.leads),
-  ].map(cleanName)),
-]
-  .filter((name) => !PHOTO_CREW.some(([existing]) => cleanName(existing) === name))
+// Keep role labels in parentheses (for example, "(Poster Design)" and "(Website)")
+// for display, while using cleanName only for matching/deduplication.
+const ALL_CREW_NAMES_WITH_LABELS = [
+  ...CREW_TEAMS.flatMap((team) => team.members),
+  ...ALL_EVENTS.flatMap((ev) => ev.leads),
+];
+
+const UNIQUE_CREW_NAMES_WITH_LABELS = [...new Map(
+  ALL_CREW_NAMES_WITH_LABELS.map((name) => [cleanName(name), name])
+).values()];
+
+export const ALL_CREW_NAMES_NO_PHOTO = UNIQUE_CREW_NAMES_WITH_LABELS
+  .filter((name) => !PHOTO_CREW.some(([existing]) => cleanName(existing) === cleanName(name)))
   .sort((a, b) => a.localeCompare(b));
 
 export const EVERYONE_CREW = [
