@@ -961,6 +961,7 @@ function renderShell() {
               `<a href="#${link.id}" ${activeNav === link.id ? 'aria-current="page"' : ''}>${esc(link.label)}</a>`
           ).join('')}
           <a href="#pass" ${activeNav === 'pass' ? 'aria-current="page"' : ''}>Pass</a>
+          <a class="nav-drawer-reg" href="#register">Register</a>
         </nav>
         <div class="nav-tools">
           ${
