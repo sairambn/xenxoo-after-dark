@@ -9,6 +9,7 @@ const STORAGE_KEYS = {
   passName: 'xenzo-pass-name',
   passId: 'xenzo-pass-id',
   lastDriveUrl: 'xenzo-last-drive-url',
+  driveQueue: 'xenzo-drive-queue',
   muted: 'xenzo-sound-muted',
   introSeen: 'xx-intro',
 };
@@ -98,6 +99,26 @@ export function getLastDriveUrl() {
 
 export function setLastDriveUrl(url) {
   writeStorage(STORAGE_KEYS.lastDriveUrl, url || '');
+}
+
+export function getDriveQueue() {
+  try {
+    const parsed = JSON.parse(readStorage(STORAGE_KEYS.driveQueue, '[]'));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function enqueueDriveItem(item) {
+  const queue = getDriveQueue().filter((x) => x.passId !== item.passId);
+  queue.push({ ...item, queuedAt: Date.now() });
+  writeStorage(STORAGE_KEYS.driveQueue, JSON.stringify(queue.slice(-20)));
+}
+
+export function removeDriveQueueItem(passId) {
+  const next = getDriveQueue().filter((x) => x.passId !== passId);
+  writeStorage(STORAGE_KEYS.driveQueue, JSON.stringify(next));
 }
 
 export function isMuted() {

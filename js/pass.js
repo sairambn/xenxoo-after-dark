@@ -91,7 +91,7 @@ export async function generatePassBlob(holderName, pickedIds, passId = '') {
 
   // Giant ghost 2.O watermark
   ctx.fillStyle = 'rgba(241, 233, 214, 0.06)';
-  ctx.font = '900 360px "Big Shoulders Display", Impact, sans-serif';
+  ctx.font = '400 360px "Bebas Neue", Impact, sans-serif';
   ctx.fillText('2.O', cx + cw - 390, cy + 290);
 
   // Mustang cutout hero inside ticket header
@@ -111,7 +111,7 @@ export async function generatePassBlob(holderName, pickedIds, passId = '') {
   ctx.fillText(headerStamp, cx + 46, cy + 56);
 
   ctx.fillStyle = '#f1e9d6';
-  ctx.font = '900 144px "Big Shoulders Display", Impact, sans-serif';
+  ctx.font = 'italic 900 142px "Barlow Condensed", Impact, sans-serif';
   ctx.fillText(FEST_CONFIG.name, cx + 44, cy + 186);
   ctx.restore();
 
@@ -129,7 +129,7 @@ export async function generatePassBlob(holderName, pickedIds, passId = '') {
 
   const displayName = (holderName || '').trim().toUpperCase() || 'YOUR NAME';
   ctx.fillStyle = '#0d0c0a';
-  ctx.font = '900 96px "Big Shoulders Display", Impact, sans-serif';
+  ctx.font = 'italic 900 92px "Barlow Condensed", Impact, sans-serif';
   const nameLines = wrapText(ctx, displayName, cw - 96).slice(0, 2);
   for (const line of nameLines) {
     ctx.fillText(line, cx + 48, y + 36);
@@ -138,7 +138,7 @@ export async function generatePassBlob(holderName, pickedIds, passId = '') {
 
   y += 22;
   ctx.fillStyle = '#3b342b';
-  ctx.font = '800 28px "Big Shoulders Display", sans-serif';
+  ctx.font = '800 28px "Barlow Condensed", sans-serif';
   ctx.fillText(
     `${FEST_CONFIG.timing.toUpperCase()}  ·  ${(FEST_CONFIG.date || 'DATE TBA').toUpperCase()}`,
     cx + 48,
@@ -146,7 +146,7 @@ export async function generatePassBlob(holderName, pickedIds, passId = '') {
   );
   y += 32;
   ctx.fillStyle = '#6f6556';
-  ctx.font = '500 20px "Instrument Sans", system-ui, sans-serif';
+  ctx.font = '500 20px "Space Grotesk", system-ui, sans-serif';
   ctx.fillText(FEST_CONFIG.department, cx + 48, y);
 
   y += 44;
@@ -196,7 +196,7 @@ export async function generatePassBlob(holderName, pickedIds, passId = '') {
       ctx.fillText(idxLabel, cx + 48, y + 43);
 
       ctx.fillStyle = '#0d0c0a';
-      ctx.font = '800 36px "Big Shoulders Display", sans-serif';
+      ctx.font = 'italic 800 35px "Barlow Condensed", sans-serif';
       const titleText = ev.title.length > 34 ? `${ev.title.slice(0, 32)}…` : ev.title;
       ctx.fillText(titleText.toUpperCase(), cx + 98, y + 45);
 

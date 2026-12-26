@@ -103,6 +103,29 @@ function doPost(e) {
       driveUrl = file.getUrl();
     }
 
+    // Save a crisp JSON/text receipt alongside the PNG so every inputted pass detail is archived in Drive
+    var receiptName = passId + '_' + sanitizeFilePart(data.holderName || data.name) + '.txt';
+    var receiptText = [
+      'XENZO 2.O — PASS RECORD',
+      'Pass ID: ' + passId,
+      'Type: ' + String(data.type || 'pass'),
+      'Saved At: ' + new Date().toISOString(),
+      'Inputted Name: ' + String(data.holderName || data.name || 'Guest'),
+      'Events (' + (Array.isArray(data.eventTitles) ? data.eventTitles.length : 0) + '): ' + (Array.isArray(data.eventTitles) ? data.eventTitles.join(', ') : String(data.events || '')),
+      data.email ? 'Email: ' + String(data.email) : '',
+      data.phone ? 'Phone: ' + String(data.phone) : '',
+      data.college ? 'College: ' + String(data.college) : '',
+      data.department ? 'Department: ' + String(data.department) : '',
+      data.year ? 'Year: ' + String(data.year) : '',
+      data.team ? 'Team: ' + String(data.team) : '',
+      data.teammates ? 'Teammates: ' + String(data.teammates) : '',
+      driveUrl ? 'Pass PNG: ' + driveUrl : '',
+    ].filter(Boolean).join('\n');
+
+    var oldReceipts = folder.getFilesByName(receiptName);
+    if (oldReceipts.hasNext()) oldReceipts.next().setTrashed(true);
+    folder.createFile(receiptName, receiptText, MimeType.PLAIN_TEXT);
+
     // Append row to organizer log sheet inside the same folder
     var sheet = getOrCreateLogSheet(folder);
     var eventList = Array.isArray(data.eventTitles)

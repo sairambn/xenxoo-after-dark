@@ -33,6 +33,8 @@ import { buildPassShareText, downloadPassPng, generatePassBlob } from './pass.js
 import {
   announceMissionPassed,
   clearPicked,
+  enqueueDriveItem,
+  getDriveQueue,
   getLastDriveUrl,
   getOrCreatePassId,
   getPassName,
@@ -41,6 +43,7 @@ import {
   isMuted,
   markIntroSeen,
   prefersReducedMotion,
+  removeDriveQueueItem,
   rotatePassId,
   setLastDriveUrl,
   setPassName,
@@ -993,7 +996,7 @@ function renderShell() {
       <div class="foot">
         <div>
           <a class="mark" href="#home">${formatWordmark()}</a>
-          <p style="margin:0 0 8px;color:var(--sand);font-family:var(--font-serif);font-style:italic;font-size:1.22rem">${esc(FEST_CONFIG.tagline)}</p>
+          <p style="margin:0 0 8px;color:var(--brass);font:900 italic 1.28rem/1 var(--font-cond);letter-spacing:0.06em;text-transform:uppercase">${esc(FEST_CONFIG.tagline)}</p>
           <a class="foot-ig" href="${esc(FEST_CONFIG.instagramUrl)}" target="_blank" rel="noreferrer">
             ${icon('instagram', 15)} ${esc(FEST_CONFIG.instagramHandle)}
           </a>
@@ -1354,7 +1357,10 @@ document.addEventListener('click', async (e) => {
   const dlBtn = target.closest('#btn-download-pass');
   if (dlBtn) {
     const statusEl = document.getElementById('pass-status');
-    const holderName = getPassName().trim() || 'Guest';
+    const inputEl = document.getElementById('pass-name-input');
+    const rawName = (inputEl ? inputEl.value : getPassName()).trim();
+    if (rawName) setPassName(rawName);
+    const holderName = rawName || 'Guest';
     const picked = getPicked();
     const passId = getOrCreatePassId();
     const eventTitles = ALL_EVENTS.filter((ev) => picked.includes(ev.id)).map((ev) => ev.title);
@@ -1368,7 +1374,7 @@ document.addEventListener('click', async (e) => {
       let driveFileId = '';
 
       if (isDriveConfigured()) {
-        if (statusEl) statusEl.textContent = 'Saving pass automatically to Google Drive…';
+        if (statusEl) statusEl.textContent = 'Saving pass & text record to Google Drive…';
         try {
           const driveRes = await savePassToDrive({
             type: 'pass',
@@ -1381,10 +1387,15 @@ document.addEventListener('click', async (e) => {
           driveUrl = driveRes.driveUrl || '';
           driveFileId = driveRes.fileId || '';
           if (driveUrl) setLastDriveUrl(driveUrl);
+          removeDriveQueueItem(passId);
           savedTo.push('Google Drive');
         } catch {
-          // Non-fatal: keep local download intact
+          // Queue locally so the pass record auto-uploads when connection returns
+          enqueueDriveItem({ type: 'pass', passId, holderName, events: picked, eventTitles });
         }
+      } else {
+        // Keep a local record queued for Drive once CLOUD_CONFIG.driveEndpoint is activated
+        enqueueDriveItem({ type: 'pass', passId, holderName, events: picked, eventTitles });
       }
 
       if (isFirebaseConfigured()) {
@@ -1719,7 +1730,25 @@ function warmAssetsOnIdle() {
   }
 }
 
+// ---------- Auto-flush queued Drive pass records once online & configured ----------
+async function flushDriveQueue() {
+  if (!isDriveConfigured() || !navigator.onLine) return;
+  const queue = getDriveQueue();
+  for (const item of queue) {
+    try {
+      const pngBlob = await generatePassBlob(item.holderName, item.events || [], item.passId);
+      await savePassToDrive({ ...item, pngBlob });
+      removeDriveQueueItem(item.passId);
+    } catch {
+      break; // stop on network error, retry next load/online event
+    }
+  }
+}
+
+window.addEventListener('online', () => { flushDriveQueue(); });
+
 // ---------- Boot (Instant 0ms First Paint — no blocking splash!) ----------
 markIntroSeen();
 renderShell();
 warmAssetsOnIdle();
+flushDriveQueue();
