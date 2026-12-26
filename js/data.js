@@ -75,14 +75,14 @@ export const NON_TECHNICAL_EVENTS = [
     type: 'Non-Technical',
     title: 'Talent Show',
     description: 'Sing, dance, act or perform. Stage is yours — originality and stage presence win.',
-    leads: ['Savitha V', 'Malvina A', 'Priya', 'Elakiyaa S', 'Jeffrey Gonsalves E'],
+    leads: ['Savitha V', 'Malvina A', 'Elakiyaa S', 'Jeffrey Gonsalves E'],
   },
   {
     id: 'buzzer',
     type: 'Non-Technical',
     title: 'Buzzer to Buzzer',
     description: 'Rapid-fire buzzer round. Knowledge, speed and nerves under pressure.',
-    leads: ['Rakshana Ramya S C', 'Sivadharshani S', 'Bacha'],
+    leads: ['Rakshana Ramya S C', 'Sivadharshani S'],
   },
   {
     id: 'top10',
@@ -96,14 +96,14 @@ export const NON_TECHNICAL_EVENTS = [
     type: 'Non-Technical',
     title: 'Cartoon',
     description: 'Create and present cartoon concepts or strips. Imagination takes the stage.',
-    leads: ['Ruthra S', 'S. Vasun'],
+    leads: ['Ruthra S'],
   },
   {
     id: 'chess',
     type: 'Non-Technical',
     title: 'Chess',
     description: 'Classic board battle. Strategy, patience and endgame precision.',
-    leads: ['Asir Sharon VD', 'Karthikeyan V', 'Deepika G', 'Hrishikesh M'],
+    leads: ['Asir Sharon VD', 'Deepika G', 'Hrishikesh M'],
   },
   {
     id: 'mehandi',
@@ -125,7 +125,6 @@ export const CREW_TEAMS = [
       'Rakshana Ramya S C',
       'Vinodhini S',
       'Saran V',
-      'Shaurin',
       'Giridharan M',
       'Kamalesh R (Website)',
       'Vivekanandaa Santhanam',
@@ -148,7 +147,6 @@ export const CREW_TEAMS = [
       'Manisha L',
       'Sivadharshani S',
       'Shunjay Kassi P R',
-      'Bala',
       'Saran V',
       'Siva Bharathi M',
       'Muthu Bharathi M',
@@ -159,7 +157,7 @@ export const CREW_TEAMS = [
   },
   {
     name: 'Sponsor Team',
-    members: ['Ruthra S', 'Malvina A', 'Barath V', 'Hrishikesh M', 'Muthu'],
+    members: ['Ruthra S', 'Malvina A', 'Barath V', 'Hrishikesh M'],
   },
   {
     name: 'Editing & IG Posting',
