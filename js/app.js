@@ -69,10 +69,11 @@ function listFormat(items) {
   }
 }
 
-function pictureMarkup(name, className) {
+function pictureMarkup(name, className, priority = '') {
+  const prio = priority ? ` fetchpriority="${priority}"` : '';
   return `<picture>
     <source media="(max-width: 700px)" srcset="${artUrl(`s/${name}`)}">
-    <img class="${className}" src="${artUrl(name)}" alt="" decoding="async">
+    <img class="${className}" src="${artUrl(name)}" alt="" decoding="async"${prio}>
   </picture>`;
 }
 
@@ -319,10 +320,10 @@ function renderHomeView() {
           ${pictureMarkup('right', 'bird right')}
         </div>
         ${pictureMarkup('medal', 'medal')}
-        ${pictureMarkup('tl', 'corner t l')}
-        ${pictureMarkup('tr', 'corner t r')}
-        ${pictureMarkup('bl', 'corner b l')}
-        ${pictureMarkup('br', 'corner b r')}
+        ${pictureMarkup('tl', 'corner t l', 'high')}
+        ${pictureMarkup('tr', 'corner t r', 'high')}
+        ${pictureMarkup('bl', 'corner b l', 'high')}
+        ${pictureMarkup('br', 'corner b r', 'high')}
         <div class="dive-title">
           <span class="dive-eyebrow">${esc(FEST_CONFIG.departmentShort)}</span>
           <h1 id="poster-title">${formatWordmark()}</h1>
@@ -382,7 +383,7 @@ function renderHomeView() {
         <a class="btn brass" href="#pass">${icon('ticket', 16)} Build your pass</a>
       </div>
       <div class="garage-car-wrap">
-        <img class="garage-car" id="garage-car" src="${assetUrl('art/mustang.png')}" alt="Crimson Mustang showcase" width="1280" height="563" loading="lazy">
+        <img class="garage-car" id="garage-car" src="${assetUrl('art/mustang.png')}" alt="Crimson Mustang showcase" width="980" height="431" loading="lazy" decoding="async">
       </div>
       <div class="garage-specs">
         <div class="garage-spec"><strong>${String(TECHNICAL_EVENTS.length).padStart(2, '0')}</strong><span>Technical battles — Code District</span></div>
@@ -433,7 +434,7 @@ function renderHomeView() {
     </section>
 
     <section class="armory-band" style="margin-top:88px">
-      <img class="armory-bg" src="${assetUrl('art/armory-wall.jpg')}" alt="" loading="lazy">
+      <img class="armory-bg" src="${assetUrl('art/armory-wall.jpg')}" alt="" width="1400" height="787" loading="lazy" decoding="async">
       <div class="armory-scrim" aria-hidden="true"></div>
       <div class="armory-inner">
         <div class="section-head">
@@ -500,7 +501,7 @@ function renderEventsView() {
   };
   return `
     <div class="page-mast">
-      <img src="${assetUrl('art/armory-wall.jpg')}" alt="" loading="eager">
+      <img src="${assetUrl('art/armory-wall.jpg')}" alt="" width="1400" height="787" decoding="async" fetchpriority="high">
       <div class="page-mast-inner">
         <span class="mono-kicker">Catalogue · ${ALL_EVENTS.length} Events</span>
         <h1>Missions</h1>
@@ -588,7 +589,7 @@ function renderEventDetailView(ev) {
 function renderScheduleView() {
   return `
     <div class="page-mast">
-      <img src="${assetUrl('art/workbench.jpg')}" alt="" loading="eager">
+      <img src="${assetUrl('art/workbench.jpg')}" alt="" width="1400" height="814" decoding="async" fetchpriority="high">
       <div class="page-mast-inner">
         <span class="mono-kicker">Run of show · ${esc(FEST_CONFIG.timing)}</span>
         <h1>Schedule</h1>
@@ -635,7 +636,7 @@ function renderCrewView() {
   ];
   return `
     <div class="page-mast">
-      <img src="${assetUrl('art/workbench.jpg')}" alt="" loading="eager">
+      <img src="${assetUrl('art/workbench.jpg')}" alt="" width="1400" height="814" decoding="async" fetchpriority="high">
       <div class="page-mast-inner">
         <span class="mono-kicker">Organising roster · ${EVERYONE_CREW.length} people</span>
         <h1>The Crew</h1>
@@ -719,7 +720,7 @@ function renderPassView() {
 
   return `
     <section class="workbench-stage">
-      <img class="workbench-bg" src="${assetUrl('art/workbench.jpg')}" alt="" loading="eager">
+      <img class="workbench-bg" src="${assetUrl('art/workbench.jpg')}" alt="" width="1400" height="814" decoding="async" fetchpriority="high">
       <div class="workbench-scrim" aria-hidden="true"></div>
       <div class="workbench-inner">
         <span class="mono-kicker">Fan pass stub</span>
@@ -733,7 +734,7 @@ function renderPassView() {
 
         <div class="pass">
           <div class="pass-art">
-            <img class="pass-art-car" src="${assetUrl('art/mustang.png')}" alt="" width="1280" height="563">
+            <img class="pass-art-car" src="${assetUrl('art/mustang.png')}" alt="" width="980" height="431" decoding="async">
             <div class="pass-art-text">
               <span>FAN PASS // NOT AN ENTRY TICKET</span>
               <p>${formatWordmark()}</p>
@@ -1041,9 +1042,8 @@ function setupDiveParallax() {
   const birdR = dive.querySelector('.bird.right');
   const medal = dive.querySelector('.medal');
   const end = dive.querySelector('.dive-end');
+  // Decode corner frames gently after first paint without blocking mount
   const corners = [...dive.querySelectorAll('.corner')];
-
-  for (const img of dive.querySelectorAll('img')) img.decode().catch(() => {});
 
   const applyLayer = (el, opacity, transform) => {
     if (!el) return;
@@ -1564,10 +1564,32 @@ window.addEventListener('hashchange', () => {
   window.scrollTo({ top: 0, behavior: 'instant' });
 });
 
-// ---------- Boot ----------
-const initial = parseRoute();
-if (initial.section === 'home' && !hasSeenIntro() && !prefersReducedMotion()) {
-  state.showIntro = true;
+// ---------- Idle Prefetch for 0ms Route Transitions ----------
+function warmAssetsOnIdle() {
+  const urls = [
+    assetUrl('art/sunset.webp'),
+    assetUrl('art/mustang.png'),
+    assetUrl('art/armory-wall.jpg'),
+    assetUrl('art/workbench.jpg'),
+  ];
+  const run = () => {
+    for (const href of urls) {
+      if (document.querySelector(`link[rel="prefetch"][href="${href}"]`)) continue;
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.as = 'image';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+  };
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(run, { timeout: 2500 });
+  } else {
+    window.setTimeout(run, 1200);
+  }
 }
+
+// ---------- Boot (Instant 0ms First Paint — no blocking splash!) ----------
 markIntroSeen();
 renderShell();
+warmAssetsOnIdle();

@@ -96,7 +96,7 @@ export const NON_TECHNICAL_EVENTS = [
     type: 'Non-Technical',
     title: 'Cartoon',
     description: 'Create and present cartoon concepts or strips. Imagination takes the stage.',
-    leads: ['Ashwin S', 'Ruthra S', 'S. Vasun'],
+    leads: ['Ruthra S', 'S. Vasun'],
   },
   {
     id: 'chess',
@@ -159,7 +159,7 @@ export const CREW_TEAMS = [
   },
   {
     name: 'Sponsor Team',
-    members: ['Ruthra S', 'Malvina A', 'Ashwin S', 'Barath V', 'Hrishikesh M', 'Muthu'],
+    members: ['Ruthra S', 'Malvina A', 'Barath V', 'Hrishikesh M', 'Muthu'],
   },
   {
     name: 'Editing & IG Posting',
@@ -167,7 +167,6 @@ export const CREW_TEAMS = [
       'Jijin Vince S A',
       'Juanita Gloriosa J',
       'Rithika J',
-      'Ashwin S',
       'Balaji P',
       'Gowtham V',
       'Yukesh T',
@@ -175,7 +174,7 @@ export const CREW_TEAMS = [
   },
   {
     name: 'Photography',
-    members: ['Jones Oswin M', 'Ashwin S', 'Gowtham V', 'Balaji P'],
+    members: ['Jones Oswin M', 'Gowtham V', 'Balaji P'],
   },
   {
     name: 'Emcee',

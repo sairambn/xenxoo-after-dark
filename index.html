@@ -21,21 +21,51 @@
   <!-- Editorial Crest Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0c0a' stroke='%23cfa04a' stroke-width='3'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23b81d24' stroke-width='2'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Impact,Arial Black,sans-serif' font-size='36' fill='%23f1e9d6'%3EX%3C/text%3E%3C/svg%3E">
 
-  <!-- Editorial Poster Typography -->
+  <!-- Critical CSS & Parallel ES Module Preloads (zero waterfall) -->
+  <link rel="preload" href="./css/styles.css" as="style">
+  <link rel="modulepreload" href="./js/app.js">
+  <link rel="modulepreload" href="./js/data.js">
+  <link rel="modulepreload" href="./js/icons.js">
+  <link rel="modulepreload" href="./js/store.js">
+
+  <!-- Responsive Hero Frame Preloads -->
+  <link rel="preload" as="image" href="./art/tl.webp" media="(min-width: 701px)" fetchpriority="high">
+  <link rel="preload" as="image" href="./art/tr.webp" media="(min-width: 701px)" fetchpriority="high">
+  <link rel="preload" as="image" href="./art/s/tl.webp" media="(max-width: 700px)" fetchpriority="high">
+  <link rel="preload" as="image" href="./art/s/tr.webp" media="(max-width: 700px)" fetchpriority="high">
+
+  <!-- Non-blocking Google Fonts (instant first paint!) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
 
-  <!-- Critical anti-flash base -->
+  <!-- Critical Inline Boot Styles (instant 0ms shell) -->
   <style>
-    html, body { background: #0d0c0a; color: #f1e9d6; margin: 0; }
+    html, body { background: #0d0c0a; color: #f1e9d6; margin: 0; font-family: system-ui, -apple-system, sans-serif; }
     [hidden] { display: none !important; }
+    .boot-shell { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 24px; }
+    .boot-tag { font: 500 12px/1 ui-monospace, monospace; letter-spacing: 0.2em; text-transform: uppercase; color: #cfa04a; margin: 0 0 12px; }
+    .boot-title { font: 900 clamp(4rem, 15vw, 11rem)/0.9 Impact, "Arial Narrow", sans-serif; letter-spacing: 0.02em; margin: 0; color: #f1e9d6; }
+    .boot-title span { color: #b81d24; }
+    .boot-bar { width: 160px; height: 2px; background: rgba(241,233,214,0.14); margin: 22px auto 0; overflow: hidden; }
+    .boot-bar i { display: block; width: 45%; height: 100%; background: #cfa04a; animation: bb 0.9s ease-in-out infinite alternate; }
+    @keyframes bb { from { transform: translateX(-10%); } to { transform: translateX(130%); } }
   </style>
 
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <div class="boot-shell" aria-label="Loading Xenzo 2.O">
+      <div>
+        <p class="boot-tag">AI &amp; ML · Jeppiaar Engineering College</p>
+        <p class="boot-title">XENZO <span>2.O</span></p>
+        <div class="boot-bar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </div>
 
   <noscript>
     <div style="max-width:640px;margin:48px auto;padding:28px;border:1px solid #cfa04a;background:#16120e;font-family:system-ui,sans-serif;color:#f1e9d6">
