@@ -56,6 +56,7 @@ export const COORDINATOR_PHONES = {
   'Kevinidhaya K': '+91 93632 09119',
   'Harini M': '+91 93611 70840',
   'Dhinesh V': '+91 93601 22005',
+  'Jeevesh K': '+91 77083 58118',
   'Kamalesh R': '+91 70104 86764',
   'Rohit Asva G': '+91 73586 44028',
 };
