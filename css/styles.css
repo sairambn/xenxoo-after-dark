@@ -2914,3 +2914,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .xx a.link { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 0; }
   .foot nav a, .legal a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+
+/* Finish the small remaining mobile tap targets. */
+@media (max-width: 760px) {
+  .brief-nav button { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  .top-btn { min-height: 44px; padding-block: 12px; }
+  .foot-ig { min-height: 44px; display: inline-flex; align-items: center; }
+}
