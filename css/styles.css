@@ -2899,3 +2899,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .dive { height: auto; }
   .dive-view { position: relative; top: 0; height: min(760px, 100svh); }
 }
+
+
+/* ---------- 44px mobile touch-target pass ---------- */
+@media (max-width: 760px) {
+  .mark { min-height: 44px; align-items: center; }
+  .pass-pill { min-height: 44px; }
+  .icon-btn { width: 44px; height: 44px; min-width: 44px; }
+  .skip-dive { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .btn, .btn.small { min-height: 44px; }
+  .pin { min-width: 44px; min-height: 44px; justify-content: center; }
+  .pin i { flex: none; }
+  .pick { min-height: 44px; }
+  .xx a.link { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 0; }
+  .foot nav a, .legal a { display: inline-flex; align-items: center; min-height: 44px; }
+}
