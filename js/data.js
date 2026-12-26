@@ -341,6 +341,8 @@ export const EVERYONE_CREW = [
 
 export function getCrewRole(rawName) {
   const name = cleanName(rawName);
+  // Custom creative role for the poster-design lead.
+  if (name === 'Jeevesh K') return { lead: true, text: 'Poster Design' };
   const leadEvent = ALL_EVENTS.find((ev) => ev.leads.some((lead) => cleanName(lead) === name));
   if (leadEvent) return { lead: true, text: leadEvent.title };
   const team = CREW_TEAMS.find((t) => t.members.some((m) => cleanName(m) === name));
