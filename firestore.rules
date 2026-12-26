@@ -1,0 +1,196 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — Xenzo 2.O (Zero-Login Public Submission)
+// ===============================================================
+//
+// Access Model:
+//   - Public unauthenticated clients may ONLY CREATE strictly
+//     validated records in `passes` and `registrations`.
+//   - ALL client reads, updates, and deletes are denied.
+//   - Organizers read/export data exclusively via the Firebase
+//     Console or Firebase Admin SDK (which bypass Security Rules).
+//   - No subcollections or other collections are permitted.
+//
+// Collection: passes
+// Document ID: passId (must match ^XZ2-[A-Z0-9]{6}$)
+// Fields (all required, exact schema, no extraneous keys):
+//   - passId:      string (required, must equal document ID, ^XZ2-[A-Z0-9]{6}$)
+//   - holderName:  string (required, length 1..40)
+//   - events:      list<string> (required, size 0..12, each item length 1..40)
+//   - eventTitles: list<string> (required, size 0..12, each item length 1..120)
+//   - driveUrl:    string (required, length 0..300, '' or https://drive.google.com/...)
+//   - driveFileId: string (required, length 0..120)
+//   - createdAt:   timestamp (required, must equal request.time)
+//
+// Collection: registrations
+// Document ID: auto-generated registration ID
+// Fields (all required, exact schema, no extraneous keys):
+//   - passId:      string (required, ^XZ2-[A-Z0-9]{6}$)
+//   - name:        string (required, length 2..80)
+//   - email:       string (required, length 5..120, ^[^@\s]+@[^@\s]+\.[^@\s]+$)
+//   - phone:       string (required, length 10..15, ^[0-9+ ]{10,15}$)
+//   - college:     string (required, length 2..120)
+//   - department:  string (required, length 2..80)
+//   - year:        string (required, enum: '1st' | '2nd' | '3rd' | '4th')
+//   - events:      list<string> (required, size 1..12, each item length 1..40)
+//   - eventTitles: list<string> (required, size 1..12, each item length 1..120)
+//   - team:        string (required, length 0..60)
+//   - teammates:   string (required, length 0..300)
+//   - driveUrl:    string (required, length 0..300, '' or https://drive.google.com/...)
+//   - createdAt:   timestamp (required, must equal request.time)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===========================================================
+    // Helper Functions
+    // ===========================================================
+
+    // Enforce exact document schema (no missing required fields, no extra fields)
+    function hasExactFields(data, fields) {
+      return data.keys().hasAll(fields) && data.keys().hasOnly(fields);
+    }
+
+    // Strict string type and inclusive byte/character length bounds
+    function isStringInRange(val, minLen, maxLen) {
+      return val is string &&
+             val.size() >= minLen &&
+             val.size() <= maxLen;
+    }
+
+    // Validate pass ID format (e.g., XZ2-A1B2C3)
+    function isValidPassId(val) {
+      return val is string &&
+             val.matches('^XZ2-[A-Z0-9]{6}$');
+    }
+
+    // Validate email format and length bounds
+    function isValidEmail(val) {
+      return isStringInRange(val, 5, 120) &&
+             val.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    // Validate phone number format and length bounds
+    function isValidPhone(val) {
+      return isStringInRange(val, 10, 15) &&
+             val.matches('^[0-9+ ]{10,15}$');
+    }
+
+    // Validate optional Google Drive URL (empty string allowed while upload is pending/skipped)
+    function isValidDriveUrl(val) {
+      return isStringInRange(val, 0, 300) &&
+             (val == '' || val.matches('^https://drive\\.google\\.com/[^\\s]*$'));
+    }
+
+    // Validate a single list element if present (safe short-circuiting bounds check)
+    function isValidStringItem(items, idx, maxItemLen) {
+      return items.size() <= idx || isStringInRange(items[idx], 1, maxItemLen);
+    }
+
+    // Deep validation for string lists up to 12 elements (prevents type juggling & oversized items)
+    function isValidStringList(items, minSize, maxSize, maxItemLen) {
+      return items is list &&
+             items.size() >= minSize &&
+             items.size() <= maxSize &&
+             isValidStringItem(items, 0, maxItemLen) &&
+             isValidStringItem(items, 1, maxItemLen) &&
+             isValidStringItem(items, 2, maxItemLen) &&
+             isValidStringItem(items, 3, maxItemLen) &&
+             isValidStringItem(items, 4, maxItemLen) &&
+             isValidStringItem(items, 5, maxItemLen) &&
+             isValidStringItem(items, 6, maxItemLen) &&
+             isValidStringItem(items, 7, maxItemLen) &&
+             isValidStringItem(items, 8, maxItemLen) &&
+             isValidStringItem(items, 9, maxItemLen) &&
+             isValidStringItem(items, 10, maxItemLen) &&
+             isValidStringItem(items, 11, maxItemLen);
+    }
+
+    // ===========================================================
+    // Domain Validators
+    // ===========================================================
+
+    function isValidPass(docId, data) {
+      return hasExactFields(data, [
+               'passId',
+               'holderName',
+               'events',
+               'eventTitles',
+               'driveUrl',
+               'driveFileId',
+               'createdAt'
+             ]) &&
+             isValidPassId(docId) &&
+             data.passId is string &&
+             data.passId == docId &&
+             isStringInRange(data.holderName, 1, 40) &&
+             isValidStringList(data.events, 0, 12, 40) &&
+             isValidStringList(data.eventTitles, 0, 12, 120) &&
+             isValidDriveUrl(data.driveUrl) &&
+             isStringInRange(data.driveFileId, 0, 120) &&
+             data.createdAt is timestamp &&
+             data.createdAt == request.time;
+    }
+
+    function isValidRegistration(data) {
+      return hasExactFields(data, [
+               'passId',
+               'name',
+               'email',
+               'phone',
+               'college',
+               'department',
+               'year',
+               'events',
+               'eventTitles',
+               'team',
+               'teammates',
+               'driveUrl',
+               'createdAt'
+             ]) &&
+             isValidPassId(data.passId) &&
+             isStringInRange(data.name, 2, 80) &&
+             isValidEmail(data.email) &&
+             isValidPhone(data.phone) &&
+             isStringInRange(data.college, 2, 120) &&
+             isStringInRange(data.department, 2, 80) &&
+             data.year is string &&
+             data.year in ['1st', '2nd', '3rd', '4th'] &&
+             isValidStringList(data.events, 1, 12, 40) &&
+             isValidStringList(data.eventTitles, 1, 12, 120) &&
+             isStringInRange(data.team, 0, 60) &&
+             isStringInRange(data.teammates, 0, 300) &&
+             isValidDriveUrl(data.driveUrl) &&
+             data.createdAt is timestamp &&
+             data.createdAt == request.time;
+    }
+
+    // ===========================================================
+    // Collection Rules
+    // ===========================================================
+
+    // Fan passes: public create-only dropbox.
+    // Overwrites (update), deletions, and client reads are blocked to
+    // prevent tampering and scraping of student names or Drive links.
+    match /passes/{passId} {
+      allow create: if isValidPass(passId, request.resource.data);
+      allow read, update, delete: if false;
+    }
+
+    // Event registrations: public create-only dropbox.
+    // Reads, updates, and deletes are strictly denied to protect
+    // student PII (emails, phones, colleges, teammates).
+    match /registrations/{regId} {
+      allow create: if isValidRegistration(request.resource.data);
+      allow read, update, delete: if false;
+    }
+
+    // Default deny-all fallback for all other collections and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

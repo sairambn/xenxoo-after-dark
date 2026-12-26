@@ -32,7 +32,7 @@ function wrapText(ctx, text, maxWidth) {
   return lines;
 }
 
-export async function downloadPassPng(holderName, pickedIds) {
+export async function generatePassBlob(holderName, pickedIds, passId = '') {
   const W = 1080;
   const H = 1920;
   const canvas = document.createElement('canvas');
@@ -107,7 +107,8 @@ export async function downloadPassPng(holderName, pickedIds) {
   // Hairline & masthead title
   ctx.fillStyle = '#cfa04a';
   ctx.font = '500 22px "IBM Plex Mono", monospace';
-  ctx.fillText('FAN PASS  //  NOT AN ENTRY TICKET', cx + 46, cy + 56);
+  const headerStamp = passId ? `PASS ${passId}  //  FAN PASS` : 'FAN PASS  //  NOT AN ENTRY TICKET';
+  ctx.fillText(headerStamp, cx + 46, cy + 56);
 
   ctx.fillStyle = '#f1e9d6';
   ctx.font = '400 128px "Anton", Impact, sans-serif';
@@ -239,19 +240,26 @@ export async function downloadPassPng(holderName, pickedIds) {
 
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('Could not generate image');
+  return blob;
+}
+
+export async function downloadPassPng(holderName, pickedIds, passId = '') {
+  const blob = await generatePassBlob(holderName, pickedIds, passId);
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   const safeSlug =
     (holderName || 'my').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my';
+  const prefix = passId ? `${passId.toLowerCase()}-` : 'xenzo-2-o-pass-';
   link.href = url;
-  link.download = `xenzo-2-o-pass-${safeSlug}.png`;
+  link.download = `${prefix}${safeSlug}.png`;
   document.body.appendChild(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1500);
+  return blob;
 }
 
-export function buildPassShareText(holderName, pickedIds) {
+export function buildPassShareText(holderName, pickedIds, passId = '') {
   const name = (holderName || '').trim();
   const missions = ALL_EVENTS.filter((ev) => pickedIds.includes(ev.id)).map(
     (ev) => `• ${ev.title} (${ev.type})`
@@ -259,11 +267,12 @@ export function buildPassShareText(holderName, pickedIds) {
   const header = name ? `${name}’s Xenzo 2.O Pass` : 'My Xenzo 2.O Pass';
   return [
     header,
+    passId ? `Pass ID: ${passId}` : '',
     FEST_CONFIG.department,
     `Timing: ${FEST_CONFIG.timing}`,
     '',
     missions.length ? missions.join('\n') : 'Picking my missions soon.',
     '',
     `Updates: ${FEST_CONFIG.instagramHandle} on Instagram`,
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 }

@@ -27,16 +27,22 @@ import {
   thumbUrl,
 } from './data.js';
 import { icon } from './icons.js';
-import { buildPassShareText, downloadPassPng } from './pass.js';
+import { isDriveConfigured, savePassToDrive } from './drive.js';
+import { isFirebaseConfigured, savePassToFirestore, saveRegistrationToFirestore } from './firebase.js';
+import { buildPassShareText, downloadPassPng, generatePassBlob } from './pass.js';
 import {
   announceMissionPassed,
   clearPicked,
+  getLastDriveUrl,
+  getOrCreatePassId,
   getPassName,
   getPicked,
   hasSeenIntro,
   isMuted,
   markIntroSeen,
   prefersReducedMotion,
+  rotatePassId,
+  setLastDriveUrl,
   setPassName,
   setPicked,
   toggleMuted,
@@ -716,6 +722,9 @@ function populateCrewDialog(idx) {
 function renderPassView() {
   const picked = getPicked();
   const holderName = getPassName();
+  const passId = getOrCreatePassId();
+  const lastDriveUrl = getLastDriveUrl();
+  const cloudOn = isFirebaseConfigured() || isDriveConfigured();
   const missions = ALL_EVENTS.filter((ev) => picked.includes(ev.id));
 
   return `
@@ -723,9 +732,9 @@ function renderPassView() {
       <img class="workbench-bg" src="${assetUrl('art/workbench.jpg')}" alt="" width="1400" height="814" decoding="async" fetchpriority="high">
       <div class="workbench-scrim" aria-hidden="true"></div>
       <div class="workbench-inner">
-        <span class="mono-kicker">Fan pass stub</span>
+        <span class="mono-kicker">Fan pass stub · ${esc(passId)}</span>
         <h1 style="margin:10px 0 12px">My Pass</h1>
-        <p class="page-lead" style="margin-bottom:28px">Stamp your name, export a 1080×1920 story card PNG, and share your loadout.</p>
+        <p class="page-lead" style="margin-bottom:28px">Stamp your name, export your 1080×1920 story card PNG${cloudOn ? ' (automatically backed up to Drive &amp; Cloud)' : ''}, and share your loadout.</p>
 
         <label class="pass-name">
           Issued to
@@ -736,7 +745,7 @@ function renderPassView() {
           <div class="pass-art">
             <img class="pass-art-car" src="${assetUrl('art/mustang.png')}" alt="" width="980" height="431" decoding="async">
             <div class="pass-art-text">
-              <span>FAN PASS // NOT AN ENTRY TICKET</span>
+              <span>${esc(passId)} // FAN PASS</span>
               <p>${formatWordmark()}</p>
             </div>
           </div>
@@ -761,7 +770,7 @@ function renderPassView() {
         </div>
 
         <div class="pass-actions">
-          <button type="button" class="btn brass" id="btn-download-pass">${icon('download', 16)} Download Story PNG</button>
+          <button type="button" class="btn brass" id="btn-download-pass">${icon('download', 16)} ${cloudOn ? 'Save & Download PNG' : 'Download Story PNG'}</button>
           <button type="button" class="btn ghost" id="btn-copy-pass">${icon('clipboard', 15)} Copy text</button>
           <a class="btn ghost" href="#register">Go to register ${icon('arrowRight', 15)}</a>
           ${
@@ -770,24 +779,32 @@ function renderPassView() {
               : ''
           }
         </div>
-        <p class="soon" id="pass-status" role="status" aria-live="polite"></p>
+        <p class="soon" id="pass-status" role="status" aria-live="polite">${
+          lastDriveUrl
+            ? `Last backup synced to Google Drive (${esc(passId)}).`
+            : cloudOn
+              ? 'Cloud & Drive backup ready — click Save & Download PNG.'
+              : ''
+        }</p>
       </div>
     </section>`;
 }
 
 function renderRegisterView() {
-  const isLive = Boolean(FEST_CONFIG.registrationEndpoint);
+  const isLive = isFirebaseConfigured() || Boolean(FEST_CONFIG.registrationEndpoint);
   const d = state.draftForm;
   const faqs = getFaqs();
+  const passId = getOrCreatePassId();
 
   const body =
     state.regStatus === 'done'
       ? `<div class="done" role="status">
-          <span class="mono-kicker">Confirmed</span>
+          <span class="mono-kicker">Confirmed · ${esc(passId)}</span>
           <h2 style="margin-top:10px">You’re on the list.</h2>
-          <p class="soon">Your registration was received. See you at the fest.</p>
+          <p class="soon">Your registration${isDriveConfigured() ? ' and pass card' : ''} were saved. Keep your Pass ID: <strong>${esc(passId)}</strong>.</p>
           <div class="shout-actions">
-            <a class="btn" href="#schedule">See the schedule ${icon('arrowRight', 16)}</a>
+            <a class="btn brass" href="#pass">${icon('ticket', 15)} View my pass</a>
+            <a class="btn ghost" href="#schedule">See the schedule</a>
             <button type="button" class="btn ghost" data-reset-reg>Submit another</button>
           </div>
         </div>`
@@ -1337,12 +1354,81 @@ document.addEventListener('click', async (e) => {
   const dlBtn = target.closest('#btn-download-pass');
   if (dlBtn) {
     const statusEl = document.getElementById('pass-status');
+    const holderName = getPassName().trim() || 'Guest';
+    const picked = getPicked();
+    const passId = getOrCreatePassId();
+    const eventTitles = ALL_EVENTS.filter((ev) => picked.includes(ev.id)).map((ev) => ev.title);
+
     dlBtn.disabled = true;
     if (statusEl) statusEl.textContent = 'Rendering 1080×1920 PNG…';
     try {
-      await downloadPassPng(getPassName(), getPicked());
-      if (statusEl) statusEl.textContent = 'Story card PNG saved.';
-      announceMissionPassed('Your Xenzo 2.O pass card is downloaded.', { title: 'Pass exported' });
+      const pngBlob = await downloadPassPng(holderName, picked, passId);
+      const savedTo = ['device'];
+      let driveUrl = '';
+      let driveFileId = '';
+
+      if (isDriveConfigured()) {
+        if (statusEl) statusEl.textContent = 'Saving pass automatically to Google Drive…';
+        try {
+          const driveRes = await savePassToDrive({
+            type: 'pass',
+            passId,
+            holderName,
+            events: picked,
+            eventTitles,
+            pngBlob,
+          });
+          driveUrl = driveRes.driveUrl || '';
+          driveFileId = driveRes.fileId || '';
+          if (driveUrl) setLastDriveUrl(driveUrl);
+          savedTo.push('Google Drive');
+        } catch {
+          // Non-fatal: keep local download intact
+        }
+      }
+
+      if (isFirebaseConfigured()) {
+        try {
+          await savePassToFirestore({
+            passId,
+            holderName,
+            events: picked,
+            eventTitles,
+            driveUrl,
+            driveFileId,
+          });
+          savedTo.push('Firebase');
+        } catch (fbErr) {
+          // If this passId was already saved earlier (immutable create-only rule), rotate once
+          if (fbErr?.code === 'permission-denied') {
+            try {
+              const freshId = rotatePassId();
+              await savePassToFirestore({
+                passId: freshId,
+                holderName,
+                events: picked,
+                eventTitles,
+                driveUrl,
+                driveFileId,
+              });
+              savedTo.push('Firebase');
+            } catch {
+              // Non-fatal: keep local download intact
+            }
+          }
+        }
+      }
+
+      if (statusEl) {
+        statusEl.textContent =
+          savedTo.length > 1
+            ? `Pass ${passId} saved to ${listFormat(savedTo)}.`
+            : `Story card PNG saved (${passId}).`;
+      }
+      announceMissionPassed(
+        savedTo.length > 1 ? `Backed up to ${listFormat(savedTo)}.` : 'Your Xenzo 2.O pass card is downloaded.',
+        { title: 'Pass saved' }
+      );
     } catch {
       if (statusEl) statusEl.textContent = 'Export unavailable in this browser mode.';
     } finally {
@@ -1353,7 +1439,7 @@ document.addEventListener('click', async (e) => {
 
   if (target.closest('#btn-copy-pass')) {
     const statusEl = document.getElementById('pass-status');
-    await copyText(buildPassShareText(getPassName(), getPicked()), statusEl, 'Copied to clipboard.');
+    await copyText(buildPassShareText(getPassName(), getPicked(), getOrCreatePassId()), statusEl, 'Copied to clipboard.');
     return;
   }
 
@@ -1498,26 +1584,70 @@ document.addEventListener('change', (e) => {
 document.addEventListener('submit', async (e) => {
   if (e.target.id !== 'register-form') return;
   e.preventDefault();
-  if (!FEST_CONFIG.registrationEndpoint) return;
+  const useFirebase = isFirebaseConfigured();
+  const useEndpoint = Boolean(FEST_CONFIG.registrationEndpoint);
+  if (!useFirebase && !useEndpoint) return;
+
+  if (!state.regEvents.length) {
+    state.regError = 'Please select at least one event.';
+    renderShell();
+    return;
+  }
 
   state.regStatus = 'submitting';
   state.regError = '';
   renderShell();
 
+  const passId = getOrCreatePassId();
+  const eventTitles = ALL_EVENTS.filter((ev) => state.regEvents.includes(ev.id)).map((ev) => ev.title);
+  if (state.draftForm.name) setPassName(state.draftForm.name);
+
   try {
-    const payload = {
-      ...state.draftForm,
-      events: ALL_EVENTS.filter((ev) => state.regEvents.includes(ev.id)).map((ev) => ev.title),
-    };
-    const res = await fetch(FEST_CONFIG.registrationEndpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) throw new Error('Request failed');
+    let driveUrl = '';
+    if (isDriveConfigured()) {
+      try {
+        const pngBlob = await generatePassBlob(state.draftForm.name, state.regEvents, passId);
+        const driveRes = await savePassToDrive({
+          type: 'registration',
+          passId,
+          holderName: state.draftForm.name,
+          events: state.regEvents,
+          eventTitles,
+          pngBlob,
+          ...state.draftForm,
+        });
+        driveUrl = driveRes.driveUrl || '';
+        if (driveUrl) setLastDriveUrl(driveUrl);
+      } catch {
+        // Proceed with registration even if Drive upload fails
+      }
+    }
+
+    if (useFirebase) {
+      await saveRegistrationToFirestore({
+        passId,
+        ...state.draftForm,
+        events: state.regEvents,
+        eventTitles,
+        driveUrl,
+      });
+    } else if (useEndpoint) {
+      const res = await fetch(FEST_CONFIG.registrationEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          passId,
+          ...state.draftForm,
+          events: eventTitles,
+          driveUrl,
+        }),
+      });
+      if (!res.ok) throw new Error('Request failed');
+    }
+
     state.regStatus = 'done';
     renderShell();
-    announceMissionPassed('You’re on the list. See you at the fest.', { title: 'Registered' });
+    announceMissionPassed(`Pass ${passId} confirmed. See you at the fest.`, { title: 'Registered' });
   } catch {
     state.regStatus = 'error';
     state.regError = 'Registration did not go through. Check your connection and try again.';

@@ -7,6 +7,8 @@ import { ALL_EVENTS } from './data.js';
 const STORAGE_KEYS = {
   missions: 'xenzo-missions',
   passName: 'xenzo-pass-name',
+  passId: 'xenzo-pass-id',
+  lastDriveUrl: 'xenzo-last-drive-url',
   muted: 'xenzo-sound-muted',
   introSeen: 'xx-intro',
 };
@@ -67,6 +69,35 @@ export function getPassName() {
 
 export function setPassName(name) {
   writeStorage(STORAGE_KEYS.passName, name.slice(0, 28));
+}
+
+export function getOrCreatePassId() {
+  const existing = readStorage(STORAGE_KEYS.passId, '');
+  if (/^XZ2-[A-Z0-9]{6}$/.test(existing)) return existing;
+  return rotatePassId();
+}
+
+export function rotatePassId() {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  const buf = new Uint8Array(6);
+  if (window.crypto?.getRandomValues) {
+    window.crypto.getRandomValues(buf);
+    for (let i = 0; i < 6; i += 1) code += alphabet[buf[i] % alphabet.length];
+  } else {
+    for (let i = 0; i < 6; i += 1) code += alphabet[Math.floor(Math.random() * alphabet.length)];
+  }
+  const id = `XZ2-${code}`;
+  writeStorage(STORAGE_KEYS.passId, id);
+  return id;
+}
+
+export function getLastDriveUrl() {
+  return readStorage(STORAGE_KEYS.lastDriveUrl, '');
+}
+
+export function setLastDriveUrl(url) {
+  writeStorage(STORAGE_KEYS.lastDriveUrl, url || '');
 }
 
 export function isMuted() {

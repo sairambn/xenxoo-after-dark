@@ -21,7 +21,29 @@ export const FEST_CONFIG = {
   registerBy: '',    // e.g. '10 February 2027'
   fee: '',           // e.g. '₹150 per team'
   prizePool: '',     // e.g. '₹25,000'
-  registrationEndpoint: '', // e.g. 'https://formspree.io/f/xxxxxxxx'
+  registrationEndpoint: '', // Optional fallback POST endpoint
+};
+
+/**
+ * Firebase Firestore + Google Drive Auto-Save Configuration
+ *
+ * - Paste your Firebase Web App config below to enable Cloud Firestore sync.
+ * - Deploy `apps-script/Code.gs` as a Web App and paste its URL into
+ *   `driveEndpoint` to auto-upload every 1080×1920 Story PNG pass into the
+ *   Google Drive folder below + log it to Google Sheets.
+ */
+export const CLOUD_CONFIG = {
+  firebase: {
+    apiKey: '',
+    authDomain: '',
+    projectId: '',
+    storageBucket: '',
+    messagingSenderId: '',
+    appId: '',
+  },
+  driveFolderId: '1G8RtOdj61oMaeLSF4fe9zaubhOAzLL9w',
+  driveFolderUrl: 'https://drive.google.com/drive/folders/1G8RtOdj61oMaeLSF4fe9zaubhOAzLL9w',
+  driveEndpoint: '', // e.g. 'https://script.google.com/macros/s/XXXX/exec'
 };
 
 export const TECHNICAL_EVENTS = [
