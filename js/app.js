@@ -1022,7 +1022,6 @@ function renderShell() {
           .join('')}
       </div>
       <div class="legal">
-        <span>© Xenzo 2.O · ${esc(FEST_CONFIG.department)} · Developed by <a href="${esc(FEST_CONFIG.developerUrl)}" target="_blank" rel="noreferrer">${esc(FEST_CONFIG.developerLabel)}</a></span>
         <button type="button" class="top-btn" data-back-top>${icon('arrowUp', 13)} Top</button>
       </div>
     </footer>
