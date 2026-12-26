@@ -54,6 +54,7 @@ export const COORDINATOR_PHONES = {
   'Juanita Gloriosa J': '+91 73059 12788',
   'Balachandar S V': '+91 81222 90422',
   'Kevinidhaya K': '+91 93632 09119',
+  'Dharshini S': '+91 70199 96190',
   'Harini M': '+91 93611 70840',
   'Dhinesh V': '+91 93601 22005',
   'Jeevesh K': '+91 77083 58118',
