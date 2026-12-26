@@ -23,16 +23,13 @@
 
   <!-- Critical CSS & Parallel ES Module Preloads (zero waterfall) -->
   <link rel="preload" href="./css/styles.css" as="style">
-  <link rel="modulepreload" href="./js/app.js?v=entry-fast-20261226">
-  <link rel="modulepreload" href="./js/data.js?v=entry-fast-20261226">
+  <link rel="modulepreload" href="./js/app.js?v=entry-fast-20261226b">
+  <link rel="modulepreload" href="./js/data.js?v=entry-fast-20261226b">
   <link rel="modulepreload" href="./js/icons.js">
   <link rel="modulepreload" href="./js/store.js">
 
-  <!-- Responsive Hero Frame Preloads -->
-  <link rel="preload" as="image" href="./art/tl.webp" media="(min-width: 701px)" fetchpriority="high">
-  <link rel="preload" as="image" href="./art/tr.webp" media="(min-width: 701px)" fetchpriority="high">
-  <link rel="preload" as="image" href="./art/s/tl.webp" media="(max-width: 700px)" fetchpriority="high">
-  <link rel="preload" as="image" href="./art/s/tr.webp" media="(max-width: 700px)" fetchpriority="high">
+  <!-- Prioritize only the actual opening background; decorative frames load after first paint. -->
+  <link rel="preload" as="image" href="./art/sunset.webp" fetchpriority="high">
 
   <!-- GTA-Level Display & HUD Type System: Bebas Neue + Barlow Condensed Italic + Space Grotesk + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,6 +72,6 @@
     </div>
   </noscript>
 
-  <script type="module" src="./js/app.js?v=entry-fast-20261226"></script>
+  <script type="module" src="./js/app.js?v=entry-fast-20261226b"></script>
 </body>
 </html>
