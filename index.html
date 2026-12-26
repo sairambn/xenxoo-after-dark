@@ -23,13 +23,12 @@
 
   <!-- Critical CSS & Parallel ES Module Preloads (zero waterfall) -->
   <link rel="preload" href="./css/styles.css" as="style">
-  <link rel="modulepreload" href="./js/app.js?v=entry-fast-20261226b">
-  <link rel="modulepreload" href="./js/data.js?v=entry-fast-20261226b">
+  <link rel="modulepreload" href="./js/app.js?v=entry-fast-20261226c">
+  <link rel="modulepreload" href="./js/data.js?v=entry-fast-20261226c">
   <link rel="modulepreload" href="./js/icons.js">
   <link rel="modulepreload" href="./js/store.js">
 
-  <!-- Prioritize only the actual opening background; decorative frames load after first paint. -->
-  <link rel="preload" as="image" href="./art/sunset.webp" fetchpriority="high">
+  <!-- The scroll-revealed background is requested only when the visitor approaches it. -->
 
   <!-- GTA-Level Display & HUD Type System: Bebas Neue + Barlow Condensed Italic + Space Grotesk + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,6 +71,6 @@
     </div>
   </noscript>
 
-  <script type="module" src="./js/app.js?v=entry-fast-20261226b"></script>
+  <script type="module" src="./js/app.js?v=entry-fast-20261226c"></script>
 </body>
 </html>
