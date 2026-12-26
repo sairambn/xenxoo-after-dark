@@ -1,32 +1,47 @@
-# XENZO 2.O After Dark
+# Xenzo 2.O
 
-Official website for **XENZO 2.O After Dark** — the technical & cultural fest from the Department of AI & ML, Jeppiaar Engineering College.
+Official website for **Xenzo 2.O**, the technical and cultural festival by the Department of AI and ML, Jeppiaar Engineering College.
 
-## Features
+Live site: **https://xenxoo-after-dark-henna.vercel.app/**
 
-- Multi-page experience: Home, Missions, Schedule, Crew, Register
-- Official poster + teaser video
-- Crew portraits and event coordinators
-- Mission map, loadout, and registration form hooks
-- Dark GTA-inspired After Dark theme
+Zero build step — pure HTML, CSS, and modular ES JavaScript with custom editorial artwork, transparent Mustang showcase cutout, vintage armory/workbench backdrops, and crew contact-sheet photography.
 
-## Develop
+## Structure
 
-```bash
-bun install
-bun run dev
+```
+.
+├── index.html          # SEO & Open Graph entry point, editorial Google Fonts
+├── vercel.json         # Zero-build static deployment & cache/security headers
+├── css/styles.css      # Editorial Obsidian / Bone / Crimson / Brass design system
+├── js/
+│   ├── data.js         # Single source of truth (FEST_CONFIG, events, crew, schedule)
+│   ├── icons.js        # Inline SVG icon library
+│   ├── store.js        # LocalStorage state, mute toggle & Web Audio fanfare
+│   ├── pass.js         # 1080×1920 Instagram Story PNG generator (Canvas)
+│   └── app.js          # Hash router, parallax dive, Mustang stage, map & modals
+├── art/                # Painted Chennai opener, Mustang cutout & vintage textures
+├── crew/               # High-res crew portraits (1200×1500 WebP)
+└── thumb/              # Optimized card thumbnails (400×500 WebP)
 ```
 
-## Deploy
+## Updating Fest Details & Going Live
 
-Push to `main` — Vercel builds automatically.
+Edit `FEST_CONFIG` at the top of [`js/data.js`](./js/data.js):
 
-## Fill in later
+- Fill in `date`, `venue`, `registerBy`, `fee`, and `prizePool`.
+- Set `registrationEndpoint` to your Formspree, Google Apps Script, or API POST URL to automatically enable live form submissions on `#register`.
 
-In `src/components/xenxoo/data.ts`:
+## Running Locally
 
-- `EVENT_DATE`, `VENUE`, `FEE`, `PRIZE_POOL`, `DEADLINE`
-- `REGISTER_ENDPOINT` (from `apps-script/Code.gs`)
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+## Deploying
+
+Push to `main` — Vercel automatically deploys as a zero-build static site via [`vercel.json`](./vercel.json).
 
 ## Credits
 
