@@ -332,9 +332,12 @@ const ALL_CREW_NAMES_WITH_LABELS = [
   ...ALL_EVENTS.flatMap((ev) => ev.leads),
 ];
 
-const UNIQUE_CREW_NAMES_WITH_LABELS = [...new Map(
-  ALL_CREW_NAMES_WITH_LABELS.map((name) => [cleanName(name), name])
-).values()];
+// Keep the first (team) display label when an event lead has the same person.
+const UNIQUE_CREW_NAMES_WITH_LABELS = [...ALL_CREW_NAMES_WITH_LABELS.reduce((unique, name) => {
+  const key = cleanName(name);
+  if (!unique.has(key)) unique.set(key, name);
+  return unique;
+}, new Map()).values()];
 
 export const ALL_CREW_NAMES_NO_PHOTO = UNIQUE_CREW_NAMES_WITH_LABELS
   .filter((name) => !PHOTO_CREW.some(([existing]) => cleanName(existing) === cleanName(name)))
