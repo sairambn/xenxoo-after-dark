@@ -142,7 +142,7 @@ export const CREW_TEAMS = [
   {
     name: 'Designing Team',
     members: [
-      'Jeevesh K (Website)',
+      'Jeevesh K (Poster Design)',
       'Juanita Gloriosa J',
       'Rakshana Ramya S C',
       'Vinodhini S',
