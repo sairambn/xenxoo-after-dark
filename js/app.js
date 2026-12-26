@@ -25,7 +25,7 @@ import {
   getFactRows,
   getFaqs,
   thumbUrl,
-} from './data.js';
+} from './data.js?v=poster-design-20261226';
 import { icon } from './icons.js';
 import { isDriveConfigured, savePassToDrive } from './drive.js';
 import { isFirebaseConfigured, savePassToFirestore, saveRegistrationToFirestore } from './firebase.js';
